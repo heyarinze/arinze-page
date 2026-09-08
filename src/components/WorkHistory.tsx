@@ -11,7 +11,6 @@ interface Role {
   logoClass?: string;
   mono?: string;
   note?: string;
-  incoming?: boolean;
   rotation: string;
 }
 
@@ -87,7 +86,6 @@ const roles: Role[] = [
     period: "2026",
     kind: "work",
     logo: "/logos/anthropic.webp",
-    incoming: true,
     rotation: "1deg",
   },
 ];
@@ -126,7 +124,7 @@ export default function WorkHistory() {
               <div
                 className={`relative pt-6 pb-4 px-5 text-center transition-all duration-300
                   bg-white/[0.35] backdrop-blur-[6px]
-                  border ${role.incoming ? "border-gold/60" : "border-white/50"}
+                  border border-white/50
                   shadow-[0_1px_8px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.5)]
                   hover:shadow-[0_4px_16px_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.6)]
                   hover:-translate-y-1`}
@@ -152,7 +150,7 @@ export default function WorkHistory() {
                 </div>
 
                 {/* Period */}
-                <p className={`text-[0.65rem] uppercase tracking-[0.18em] font-mono ${role.incoming ? "text-coral" : role.kind === "study" ? "text-gold" : "text-coral"}`}>
+                <p className={`text-[0.65rem] uppercase tracking-[0.18em] font-mono ${role.kind === "study" ? "text-gold" : "text-coral"}`}>
                   {role.period}
                 </p>
 
@@ -171,8 +169,8 @@ export default function WorkHistory() {
 
                 {/* Kind tag */}
                 <div className="flex items-center justify-center text-[0.55rem] uppercase tracking-[0.18em] font-mono">
-                  <span className={role.incoming ? "text-coral font-semibold" : "text-ink-light/40"}>
-                    {role.incoming ? "Incoming" : role.kind === "study" ? "School" : "Work"}
+                  <span className="text-ink-light/40">
+                    {role.kind === "study" ? "School" : "Work"}
                   </span>
                 </div>
 

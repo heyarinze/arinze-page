@@ -4,14 +4,15 @@ import { useState } from "react";
 import { SectionHeader } from "./Glyph";
 
 const places = [
-  { city: "Aba", country: "Nigeria", years: "1998–2015", rotation: "-1.5deg" },
-  { city: "Grand Baie", country: "Mauritius", years: "2016–2020", rotation: "1deg" },
-  { city: "Enugu", country: "Nigeria", years: "2020–2020", rotation: "0.8deg" },
-  { city: "London", country: "UK", years: "2020–2021", rotation: "-0.5deg" },
-  { city: "Accra", country: "Ghana", years: "2021–2022", rotation: "1.5deg" },
-  { city: "Nairobi", country: "Kenya", years: "2022–2024", rotation: "-1deg" },
-  { city: "Lagos", country: "Nigeria", years: "2024", rotation: "0.5deg" },
-  { city: "Stanford", country: "USA", years: "2024–present", isCurrent: true, rotation: "-0.8deg" },
+  { city: "Aba", country: "Nigeria", rotation: "-1.5deg" },
+  { city: "Grand Baie", country: "Mauritius", rotation: "1deg" },
+  { city: "Enugu", country: "Nigeria", rotation: "0.8deg" },
+  { city: "London", country: "UK", rotation: "-0.5deg" },
+  { city: "Accra", country: "Ghana", rotation: "1.5deg" },
+  { city: "Nairobi", country: "Kenya", rotation: "-1deg" },
+  { city: "Lagos", country: "Nigeria", rotation: "0.5deg" },
+  { city: "Stanford", country: "USA", rotation: "-0.8deg" },
+  { city: "Oakland", country: "USA", isCurrent: true, rotation: "1.2deg" },
 ];
 
 function CompassRing() {
@@ -140,7 +141,7 @@ export default function Timeline() {
                       place.isCurrent ? "font-semibold text-ink" : isHovered ? "text-ink font-medium" : "text-ink-light"
                     }`}>
                       {place.city}
-                      {place.isCurrent && <StanfordTree />}
+                      {place.city === "Stanford" && <StanfordTree />}
                     </p>
 
                     {/* Country */}
@@ -150,15 +151,6 @@ export default function Timeline() {
                       {place.country}
                     </p>
 
-                    {/* Divider line */}
-                    <div className="w-8 h-px bg-ink/[0.08] mx-auto my-2" />
-
-                    {/* Years */}
-                    <p className={`text-[0.7rem] uppercase tracking-[0.2em] font-mono transition-colors duration-200 ${
-                      isHovered ? "text-ink" : "text-ink/60"
-                    }`}>
-                      {place.years}
-                    </p>
                   </div>
                 </div>
               </div>
