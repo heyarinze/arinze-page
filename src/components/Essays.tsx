@@ -85,7 +85,7 @@ export default function Essays() {
             Arinze&apos;s Notes
           </h3>
           <p className="mt-3 mx-auto max-w-sm text-base leading-relaxed text-balance">
-            On adulting in the age of AI, modern loneliness, and late-stage capitalism
+            On adulting in the age of AI, modern loneliness, and anti-intellectualism
           </p>
           <a
             href="https://heyarinze.substack.com/"
