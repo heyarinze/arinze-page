@@ -54,8 +54,8 @@ const roles: Role[] = [
   },
   {
     org: "Kenga Media",
-    title: "Founder, CEO & Publisher",
-    period: "2022–present",
+    title: "Co-Founder & Publisher",
+    period: "2022 • Hiatus",
     kind: "work",
     logo: "/logos/kenga.png",
     logoBg: "#000000",
@@ -82,8 +82,8 @@ const roles: Role[] = [
   },
   {
     org: "Anthropic",
-    title: "Program Manager",
-    period: "2026",
+    title: "Youth Culture Marketing",
+    period: "2026–present",
     kind: "work",
     logo: "/logos/anthropic.webp",
     rotation: "1deg",

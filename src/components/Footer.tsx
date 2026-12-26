@@ -5,6 +5,11 @@ const socials = [
     glyph: "→",
   },
   {
+    label: "Substack",
+    href: "https://heyarinze.substack.com",
+    glyph: "→",
+  },
+  {
     label: "X",
     href: "https://www.x.com/heyarinze",
     glyph: "→",

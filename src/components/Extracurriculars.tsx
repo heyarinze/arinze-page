@@ -22,6 +22,12 @@ const extracurriculars: Extracurricular[] = [
     year: "2026",
   },
   {
+    role: "Skoll Fellow",
+    org: "Skoll Foundation",
+    orgLink: "https://skoll.org",
+    year: "2024",
+  },
+  {
     role: "Judge",
     org: "Africa Technology Expo",
     orgLink: "https://africatechnologyexpo.com",
@@ -32,6 +38,18 @@ const extracurriculars: Extracurricular[] = [
     org: "Africa No Filter",
     orgLink: "https://africanofilter.org",
     year: "2024",
+  },
+  {
+    role: "Kekere Storyteller",
+    org: "Africa No Filter",
+    orgLink: "https://africanofilter.org/what-we-do/community/grantees/kekere-storytellers-fund-champions-2023-2024/",
+    year: "2023",
+  },
+  {
+    role: "RIVET 20 Young Changemaker",
+    org: "RIVET",
+    orgLink: "https://rivet.org",
+    year: "2023",
   },
   {
     role: "Advisory Board Member",
@@ -45,6 +63,12 @@ const extracurriculars: Extracurricular[] = [
     orgLink: "https://diana-award.org.uk/blog/thanking-our-2021-diana-award-judging-panel-this-volunteers-week",
     year: "2021",
   },
+  {
+    role: "Recipient",
+    org: "The Diana Award",
+    orgLink: "https://diana-award.org.uk",
+    year: "2017",
+  },
 ];
 
 const accentColors = ["text-coral", "text-blue", "text-gold", "text-coral", "text-blue", "text-gold"];
@@ -56,13 +80,13 @@ export default function Extracurriculars() {
         title="My Extracurriculars"
         glyph="⬡"
         id="extracurriculars"
-        description="Side quests I pursued along the way"
+        description="Side quests and recognition along the way"
       />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {extracurriculars.map((item, i) => (
           <a
-            key={item.org}
+            key={`${item.org}-${item.role}`}
             href={item.orgLink}
             target="_blank"
             rel="noopener noreferrer"

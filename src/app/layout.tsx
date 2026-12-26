@@ -25,10 +25,26 @@ const caveat = Caveat({
   weight: ["400", "500", "600", "700"],
 });
 
+const description =
+  "Youth culture marketing at Anthropic. Writing about AI, culture, and education.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.heyarinze.com"),
   title: "Arinze Obiezue",
-  description:
-    "Building within the orbits of AI, culture, and education.",
+  description,
+  openGraph: {
+    title: "Arinze Obiezue",
+    description,
+    url: "/",
+    siteName: "Arinze Obiezue",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Arinze Obiezue",
+    description,
+    creator: "@heyarinze",
+  },
 };
 
 export default function RootLayout({

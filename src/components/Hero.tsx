@@ -5,6 +5,7 @@ import { Glyph } from "./Glyph";
 
 const socials = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/arinzeobiezue" },
+  { label: "Substack", href: "https://heyarinze.substack.com" },
   { label: "X", href: "https://www.x.com/heyarinze" },
   { label: "Threads", href: "https://www.threads.com/@heyarinze" },
   { label: "TikTok", href: "https://www.tiktok.com/@helloarinze" },
@@ -73,12 +74,13 @@ export default function Hero() {
         {/* Tagline */}
         <p className="mt-6 text-sm sm:text-base text-ink-light tracking-wide max-w-lg">
           <span className="text-coral glyph mr-1">▲</span>
-          building within the orbits of{" "}
-          <FlashingWords />
+          youth culture marketing at{" "}
+          <span className="font-bold text-ink">Anthropic</span>. writing about{" "}
+          <FlashingWords />.
         </p>
 
         {/* Social icons */}
-        <div className="mt-5 flex items-center gap-4">
+        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
           {socials.map((s) => (
             <a
               key={s.label}
@@ -92,18 +94,6 @@ export default function Hero() {
           ))}
         </div>
 
-        {/* Let's Chat button */}
-        <div className="mt-6">
-          <a
-            href="https://www.joinleland.com/coach/arinze-o"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block stamp text-ink hover:text-coral hover:border-coral transition-colors cursor-pointer"
-          >
-            Let&apos;s Chat ↗
-          </a>
-        </div>
-
         {/* Intro paragraph */}
         <div className="mt-8 max-w-xl relative">
           <span className="margin-note hidden lg:block">welcome</span>
@@ -111,7 +101,7 @@ export default function Hero() {
             Welcome to my digital living room. This is where I share some of
             what I&apos;m building, reading, listening to, and thinking about.
             Pull up a chair — look around. Everything here, like me, is a work
-            in progress.
+            in progress. Views are mine.
           </p>
         </div>
 
