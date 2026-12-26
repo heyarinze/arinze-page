@@ -113,7 +113,7 @@ export default function Hero() {
         </div>
 
         {/* Sketch portrait */}
-        <div className="relative shrink-0 w-44 h-[14.7rem] md:w-72 md:h-96 lg:w-[22rem] lg:h-[29.4rem]">
+        <div className="animate-float relative shrink-0 w-44 h-[14.7rem] md:w-72 md:h-96 lg:w-[22rem] lg:h-[29.4rem]">
           <Image
             src={aboutData.photo}
             alt="Sketch portrait of Arinze Obiezue"
