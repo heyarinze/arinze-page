@@ -1,6 +1,7 @@
 export default function Mantra() {
   return (
     <section className="max-w-5xl mx-auto px-6 py-10 text-center">
+      <h2 className="stamp sketch sketch-sm mb-6 text-ink-light">My life philosophy</h2>
       <p
         className="font-display text-lg sm:text-3xl lg:text-4xl font-normal italic tracking-tight text-ink/80 leading-tight select-none"
         style={{
