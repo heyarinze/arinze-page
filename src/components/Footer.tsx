@@ -25,11 +25,6 @@ const socials = [
     glyph: "→",
   },
   {
-    label: "Wabi",
-    href: "https://wabi.ai/@heyarinze",
-    glyph: "→",
-  },
-  {
     label: "Email",
     href: "mailto:heyarinze@gmail.com",
     glyph: "→",

@@ -9,7 +9,6 @@ const socials = [
   { label: "X", href: "https://www.x.com/heyarinze" },
   { label: "Threads", href: "https://www.threads.com/@heyarinze" },
   { label: "TikTok", href: "https://www.tiktok.com/@helloarinze" },
-  { label: "Wabi", href: "https://wabi.ai/@heyarinze" },
 ];
 
 const roleWords = [
