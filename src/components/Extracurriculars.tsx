@@ -71,8 +71,6 @@ const extracurriculars: Extracurricular[] = [
   },
 ];
 
-const accentColors = ["text-coral", "text-blue", "text-gold", "text-coral", "text-blue", "text-gold"];
-
 export default function Extracurriculars() {
   return (
     <section className="max-w-5xl mx-auto px-6">
@@ -84,7 +82,7 @@ export default function Extracurriculars() {
       />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {extracurriculars.map((item, i) => (
+        {extracurriculars.map((item) => (
           <a
             key={`${item.org}-${item.role}`}
             href={item.orgLink}
@@ -100,13 +98,13 @@ export default function Extracurriculars() {
               style={{ transform: "rotate(-0.5deg)" }}
             >
               {/* Engraved role */}
-              <p className="text-[0.6rem] uppercase tracking-[0.2em] text-ink mb-2">
+              <p className="text-[0.8rem] font-medium uppercase tracking-[0.08em] leading-snug text-ink mb-1.5">
                 {item.role}
               </p>
 
               {/* Engraved org name */}
               <h3
-                className={`font-display text-base font-semibold tracking-tight ${accentColors[i % accentColors.length]} group-hover:opacity-80 transition-opacity`}
+                className="font-display text-base font-semibold tracking-tight text-ink group-hover:opacity-80 transition-opacity"
                 style={{
                   textShadow: "0 1px 0 rgba(255,255,255,0.6)",
                 }}
@@ -116,7 +114,7 @@ export default function Extracurriculars() {
 
               {/* Year engraving */}
               {item.year && (
-                <p className="mt-2 text-[0.55rem] uppercase tracking-[0.25em] text-ink-light/30 font-mono">
+                <p className="mt-2 text-[0.65rem] uppercase tracking-[0.2em] text-ink font-mono">
                   — {item.year} —
                 </p>
               )}
