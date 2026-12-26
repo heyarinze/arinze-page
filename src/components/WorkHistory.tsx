@@ -36,7 +36,7 @@ const roles: Role[] = [
   },
   {
     org: "Future Africa",
-    title: "Investment Team",
+    title: "Early-Stage Investor",
     period: "2022–2024",
     kind: "work",
     logo: "/logos/futureafrica.jpg",
