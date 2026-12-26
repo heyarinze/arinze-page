@@ -64,17 +64,39 @@ export default function Essays() {
         ))}
       </div>
 
-      {/* Newsletter embed */}
-      <div className="mt-12 flex justify-center">
-        <iframe
-          src="https://heyarinze.substack.com/embed"
-          width="480"
-          height="320"
-          className="max-w-full rounded-lg border border-ink/10 shadow-[0_2px_12px_rgba(0,0,0,0.08)]"
-          frameBorder="0"
-          scrolling="no"
-          title="Subscribe to Arinze's newsletter"
-        />
+      {/* Newsletter card */}
+      <div className="mt-14 flex justify-center">
+        <div
+          className="relative w-full max-w-xl border-2 border-ink px-6 py-9 sm:px-10 text-center text-ink shadow-[6px_6px_0_var(--color-ink)]"
+          style={{
+            background: "linear-gradient(160deg, #F2C14E 0%, #EF8E45 55%, #E8573A 100%)",
+            transform: "rotate(-0.6deg)",
+          }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="https://substackcdn.com/image/fetch/$s_!K4oA!,w_170,c_limit,f_auto,q_auto:best,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc6af6c5c-d582-4069-901d-99d22b74f35a_1280x1280.png"
+            alt="Arinze's Notes logo"
+            width={60}
+            height={60}
+            className="mx-auto rounded-xl border-2 border-ink"
+          />
+          <h3 className="mt-4 font-display text-3xl sm:text-4xl font-extrabold tracking-tight">
+            Arinze&apos;s Notes
+          </h3>
+          <p className="mt-3 mx-auto max-w-sm text-base leading-relaxed text-balance">
+            Field notes of a queer Nigerian man adulting in the age of AI
+          </p>
+          <a
+            href="https://heyarinze.substack.com/subscribe"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-block bg-ink px-8 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-cream transition-transform hover:-translate-y-0.5"
+          >
+            Subscribe →
+          </a>
+          <p className="mt-4 text-xs font-medium">Join 1,000+ subscribers</p>
+        </div>
       </div>
     </section>
   );
