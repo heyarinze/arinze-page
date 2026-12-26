@@ -14,61 +14,15 @@ interface Role {
   rotation: string;
 }
 
+// Newest first
 const roles: Role[] = [
   {
-    org: "African Leadership University",
-    title: "Business",
-    period: "2015–2020",
-    kind: "study",
-    logo: "/logos/alu.png",
-    note: "Valedictorian",
-    rotation: "-1.2deg",
-  },
-  {
-    org: "Meta",
-    title: "Content Designer",
-    period: "2020–2021",
+    org: "Anthropic",
+    title: "Youth Culture Marketing",
+    period: "2026–present",
     kind: "work",
-    logo: "/logos/meta.png",
-    logoClass: "h-full w-full",
+    logo: "/logos/anthropic.webp",
     rotation: "1deg",
-  },
-  {
-    org: "EarlyAdmit",
-    title: "Co-Founder & Chief Product Officer",
-    period: "2020–2023",
-    kind: "work",
-    logo: "/logos/earlyadmit.jpeg",
-    logoClass: "h-full w-[84%]",
-    note: "Acquired",
-    rotation: "-0.6deg",
-  },
-  {
-    org: "Schwarzman Scholars",
-    title: "Global Affairs (AI Policy) at Tsinghua University",
-    period: "2021–2022",
-    kind: "study",
-    logo: "/logos/schwarzman.jpeg",
-    logoClass: "h-full w-full",
-    rotation: "1.3deg",
-  },
-  {
-    org: "Kenga Media",
-    title: "Co-Founder & Publisher",
-    period: "2022 • Hiatus",
-    kind: "work",
-    logo: "/logos/kenga.png",
-    logoBg: "#000000",
-    logoClass: "h-full w-full",
-    rotation: "-1deg",
-  },
-  {
-    org: "Future Africa",
-    title: "Investment Team",
-    period: "2022–2024",
-    kind: "work",
-    logo: "/logos/futureafrica.jpg",
-    rotation: "0.7deg",
   },
   {
     org: "Stanford GSB",
@@ -81,12 +35,59 @@ const roles: Role[] = [
     rotation: "-0.8deg",
   },
   {
-    org: "Anthropic",
-    title: "Youth Culture Marketing",
-    period: "2026–present",
+    org: "Future Africa",
+    title: "Investment Team",
+    period: "2022–2024",
     kind: "work",
-    logo: "/logos/anthropic.webp",
+    logo: "/logos/futureafrica.jpg",
+    rotation: "0.7deg",
+  },
+  {
+    org: "Kenga Media",
+    title: "Co-Founder & Publisher",
+    period: "2022 • Hiatus",
+    kind: "work",
+    logo: "/logos/kenga.png",
+    logoBg: "#000000",
+    logoClass: "h-full w-full",
+    rotation: "-1deg",
+  },
+  {
+    org: "Schwarzman Scholars",
+    title: "Global Affairs (AI Policy) at Tsinghua University",
+    period: "2021–2022",
+    kind: "study",
+    logo: "/logos/schwarzman.jpeg",
+    logoClass: "h-full w-full",
+    rotation: "1.3deg",
+  },
+  {
+    org: "EarlyAdmit",
+    title: "Co-Founder & Chief Product Officer",
+    period: "2020–2023",
+    kind: "work",
+    logo: "/logos/earlyadmit.jpeg",
+    logoClass: "h-full w-[84%]",
+    note: "Acquired",
+    rotation: "-0.6deg",
+  },
+  {
+    org: "Meta",
+    title: "Content Designer",
+    period: "2020–2021",
+    kind: "work",
+    logo: "/logos/meta.png",
+    logoClass: "h-full w-full",
     rotation: "1deg",
+  },
+  {
+    org: "African Leadership University",
+    title: "Business",
+    period: "2015–2020",
+    kind: "study",
+    logo: "/logos/alu.png",
+    note: "Valedictorian",
+    rotation: "-1.2deg",
   },
 ];
 
@@ -109,7 +110,7 @@ export default function WorkHistory() {
                 className="shrink-0 px-1.5 sm:px-2 text-coral/50 text-xl select-none"
                 aria-hidden="true"
               >
-                →
+                ←
               </span>
             )}
 
