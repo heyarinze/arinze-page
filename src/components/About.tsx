@@ -18,7 +18,7 @@ function renderInlineLinks(text: string): React.ReactNode {
           rel="noopener noreferrer"
           className="text-coral hover:underline font-medium"
         >
-          Substack
+          Arinze&apos;s Notes
         </a>
         {renderInlineLinks(parts[1])}
       </>
