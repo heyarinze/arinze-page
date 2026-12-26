@@ -142,7 +142,7 @@ export default function About() {
 
           {/* Decorative tags */}
           <div className="pt-4 flex gap-3 flex-wrap">
-            {["AI", "Education", "Media", "Culture", "Startups"].map((tag) => (
+            {["AI", "Youth", "Media", "Culture", "Startups"].map((tag) => (
               <span
                 key={tag}
                 className="stamp text-ink-light/60 hover:text-coral hover:border-coral transition-colors cursor-default"
