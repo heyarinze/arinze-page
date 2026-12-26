@@ -40,7 +40,7 @@ const extracurriculars: Extracurricular[] = [
     year: "2024",
   },
   {
-    role: "Kekere Storyteller",
+    role: "Kekere Storyteller Prize Winner",
     org: "Africa No Filter",
     orgLink: "https://africanofilter.org/what-we-do/community/grantees/kekere-storytellers-fund-champions-2023-2024/",
     year: "2023",
