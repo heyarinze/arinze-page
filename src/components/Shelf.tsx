@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, type CSSProperties } from "react";
+import { type CSSProperties } from "react";
 import { SectionHeader } from "./Glyph";
 
 const games = [
@@ -10,21 +10,9 @@ const games = [
 ];
 
 export default function Shelf() {
-  useEffect(() => {
-    // Load Letterboxd watchlist embed
-    const wrapper = document.getElementById("letterboxd-embed-wrapper-tc");
-    if (wrapper) {
-      fetch("https://lb-embed-content.bokonon.dev?username=heyarinze")
-        .then((response) => response.text())
-        .then((data) => {
-          wrapper.innerHTML = data;
-        });
-    }
-  }, []);
-
   return (
     <section className="max-w-5xl mx-auto px-6">
-      <SectionHeader title="My Shelf" glyph="✦" id="shelf" description="What I'm reading, watching, and listening to" />
+      <SectionHeader title="My Shelf" glyph="✦" id="shelf" description="What I'm reading, listening to, and playing" />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
         {/* Goodreads Widget */}
@@ -202,64 +190,53 @@ export default function Shelf() {
           />
         </div>
 
-        {/* Spotify Embed */}
-        <div>
-          <h3 className="font-display text-xl font-semibold text-ink mb-4 flex items-center gap-2">
-            <span className="text-blue glyph text-sm">◎</span>
-            On Repeat
-          </h3>
-          <iframe
-            style={{ borderRadius: 12 }}
-            src="https://open.spotify.com/embed/playlist/2JfVdyBRmSSyzqhZGHs7r7?utm_source=generator&si=eb0f0d2a35cf489b"
-            width="100%"
-            height="352"
-            frameBorder="0"
-            allowFullScreen
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            loading="lazy"
-            title="Spotify Playlist"
-          />
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 mt-10">
-        {/* Recent Watch - Letterboxd Embed */}
-        <div>
-          <h3 className="font-display text-xl font-semibold text-ink mb-4 flex items-center gap-2">
-            <span className="text-gold glyph text-sm">▲</span>
-            Recent Watch
-          </h3>
-          <div className="border border-white/20 rounded-lg p-4 bg-white/30 backdrop-blur-sm">
-            <div id="letterboxd-embed-wrapper-tc">Loading...</div>
+        <div className="flex flex-col gap-10">
+          {/* Spotify Embed */}
+          <div>
+            <h3 className="font-display text-xl font-semibold text-ink mb-4 flex items-center gap-2">
+              <span className="text-blue glyph text-sm">◎</span>
+              On Repeat
+            </h3>
+            <iframe
+              style={{ borderRadius: 12 }}
+              src="https://open.spotify.com/embed/playlist/2JfVdyBRmSSyzqhZGHs7r7?utm_source=generator&si=eb0f0d2a35cf489b"
+              width="100%"
+              height="352"
+              frameBorder="0"
+              allowFullScreen
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy"
+              title="Spotify Playlist"
+            />
           </div>
-        </div>
 
-        {/* Current Games */}
-        <div>
-          <h3 className="font-display text-xl font-semibold text-ink mb-4 flex items-center gap-2">
-            <span className="text-purple glyph text-sm">⬢</span>
-            Current Games
-          </h3>
-          <div className="rounded-lg p-6 bg-ink border border-white/10 flex flex-col items-center justify-around gap-6 min-h-[300px]">
-            {games.map((g) => (
-              <a
-                key={g.name}
-                href={g.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                title={g.name}
-                className={`game-tile ${g.invert ? "invert-logo" : ""} flex h-20 w-full items-center justify-center`}
-                style={{ "--glow": g.glow } as CSSProperties}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={g.logo}
-                  alt={`${g.name} logo`}
-                  className="max-w-[78%] object-contain"
-                  style={{ maxHeight: g.maxH }}
-                />
-              </a>
-            ))}
+          {/* Current Games */}
+          <div>
+            <h3 className="font-display text-xl font-semibold text-ink mb-4 flex items-center gap-2">
+              <span className="text-purple glyph text-sm">⬢</span>
+              Current Games
+            </h3>
+            <div className="rounded-lg p-6 bg-ink border border-white/10 flex flex-col items-center justify-around gap-6 min-h-[300px]">
+              {games.map((g) => (
+                <a
+                  key={g.name}
+                  href={g.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={g.name}
+                  className={`game-tile ${g.invert ? "invert-logo" : ""} flex h-20 w-full items-center justify-center`}
+                  style={{ "--glow": g.glow } as CSSProperties}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={g.logo}
+                    alt={`${g.name} logo`}
+                    className="max-w-[78%] object-contain"
+                    style={{ maxHeight: g.maxH }}
+                  />
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </div>
