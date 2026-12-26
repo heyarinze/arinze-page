@@ -17,7 +17,7 @@ interface Role {
 const roles: Role[] = [
   {
     org: "African Leadership University",
-    title: "Inaugural Class · BSc Business Management",
+    title: "Business",
     period: "2015–2020",
     kind: "study",
     logo: "/logos/alu.png",
@@ -45,7 +45,7 @@ const roles: Role[] = [
   },
   {
     org: "Schwarzman Scholars",
-    title: "Master's, Global Affairs (AI Policy) • Tsinghua University",
+    title: "Global Affairs (AI Policy) at Tsinghua University",
     period: "2021–2022",
     kind: "study",
     logo: "/logos/schwarzman.jpeg",
