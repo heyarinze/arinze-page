@@ -18,9 +18,9 @@ export function Glyph({
 export function SectionDivider() {
   return (
     <div className="my-16 flex items-center gap-4">
-      <div className="section-divider flex-1" />
+      <div className="sketch-line flex-1 opacity-30" />
       <span className="glyph text-ink-light text-xs opacity-30">✦</span>
-      <div className="section-divider flex-1" />
+      <div className="sketch-line flex-1 opacity-30" />
     </div>
   );
 }
@@ -44,7 +44,7 @@ export function SectionHeader({
           {title}
         </h2>
       </div>
-      <div className="stamp text-ink-light w-fit">
+      <div className="stamp sketch sketch-sm text-ink-light w-fit">
         {description ?? title}
       </div>
     </div>

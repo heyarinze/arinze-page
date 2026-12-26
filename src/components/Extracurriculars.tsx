@@ -63,8 +63,8 @@ export default function Extracurriculars() {
         description="A few side quests"
       />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {extracurriculars.map((item) => (
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-8">
+        {extracurriculars.map((item, i) => (
           <a
             key={`${item.org}-${item.role}`}
             href={item.orgLink}
@@ -74,9 +74,8 @@ export default function Extracurriculars() {
           >
             {/* Plaque */}
             <div
-              className={`border-2 border-ink/10 bg-cream/80 p-5 text-center transition-all
-                group-hover:border-ink/20 group-hover:shadow-[0_2px_12px_rgba(0,0,0,0.06)]
-                relative overflow-hidden`}
+              className={`sketch ${["", "sketch-2", "sketch-3"][i % 3]} sketch-shade bg-paper p-5 text-center transition-all
+                group-hover:-translate-y-1`}
               style={{ transform: "rotate(-0.5deg)" }}
             >
               {/* Engraved role */}

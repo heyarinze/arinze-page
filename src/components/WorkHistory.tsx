@@ -101,7 +101,7 @@ export default function WorkHistory() {
         description="What I've been up to"
       />
 
-      <div className="carousel-fade flex items-center overflow-x-auto snap-x snap-mandatory scrollbar-hide pb-4 -mx-6 px-6">
+      <div className="carousel-fade flex items-center overflow-x-auto snap-x snap-mandatory scroll-px-6 scrollbar-hide pt-4 pb-8 -mx-6 px-6">
         {roles.map((role, i) => (
           <Fragment key={role.org}>
             {/* Arrow connector */}
@@ -117,23 +117,19 @@ export default function WorkHistory() {
             <div className="relative shrink-0 snap-start w-[12.5rem]">
               {/* Tape strip */}
               <div
-                className="absolute -top-2 left-1/2 z-20 w-12 h-4 bg-cream/60 border-y border-ink/[0.06] shadow-[0_0.5px_2px_rgba(0,0,0,0.04)]"
-                style={{ transform: `translateX(-50%) rotate(${i % 2 === 0 ? 2 : -2}deg)`, backdropFilter: "blur(2px)" }}
+                className="absolute -top-2 left-1/2 z-20 w-12 h-4 bg-cream/90 border border-ink/50 rounded-[2px_1px_3px_1px]"
+                style={{ transform: `translateX(-50%) rotate(${i % 2 === 0 ? 2 : -2}deg)` }}
               />
 
               {/* Card */}
               <div
-                className={`relative pt-6 pb-4 px-5 text-center transition-all duration-300
-                  bg-white/[0.35] backdrop-blur-[6px]
-                  border border-white/50
-                  shadow-[0_1px_8px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.5)]
-                  hover:shadow-[0_4px_16px_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.6)]
-                  hover:-translate-y-1`}
+                className={`sketch ${["", "sketch-2", "sketch-3"][i % 3]} sketch-shade pt-6 pb-4 px-5 text-center
+                  bg-paper transition-all duration-300 hover:-translate-y-1`}
                 style={{ transform: `rotate(${role.rotation})` }}
               >
                 {/* Logo */}
                 <div
-                  className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl border border-ink/[0.06] shadow-[0_1px_3px_rgba(0,0,0,0.05)] overflow-hidden"
+                  className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-[10px_12px_9px_13px] border-[1.5px] border-ink overflow-hidden"
                   style={{ backgroundColor: role.logoBg ?? "#ffffff" }}
                 >
                   {role.logo ? (
@@ -166,7 +162,7 @@ export default function WorkHistory() {
                 </p>
 
                 {/* Divider */}
-                <div className="w-8 h-px bg-ink/[0.08] mx-auto my-2.5" />
+                <div className="sketch-line w-10 mx-auto my-1.5 opacity-40" />
 
                 {/* Kind tag */}
                 <div className="flex items-center justify-center text-[0.55rem] uppercase tracking-[0.18em] font-mono">

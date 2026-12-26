@@ -57,7 +57,7 @@ export default function SideNav({ visible, active }: { visible: boolean; active:
   return (
     <nav
       aria-label="Sections"
-      className={`hidden md:flex fixed left-1.5 top-1/2 z-50 w-9 -translate-y-1/2 flex-col items-center gap-1 rounded-full border border-ink/10 bg-cream/90 py-2 backdrop-blur-sm transition-[translate,opacity,visibility] duration-300 motion-reduce:transition-none ${
+      className={`hidden md:flex fixed left-1.5 top-1/2 z-50 w-9 -translate-y-1/2 flex-col items-center gap-1 sketch sketch-sm bg-paper py-2 transition-[translate,opacity,visibility] duration-300 motion-reduce:transition-none ${
         visible ? "translate-x-0 opacity-100" : "invisible -translate-x-16 opacity-0"
       }`}
     >

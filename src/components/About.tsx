@@ -129,11 +129,11 @@ export default function About() {
         ))}
 
         {/* Decorative tags */}
-        <div className="pt-4 flex gap-3 flex-wrap">
-          {["AI", "Youth", "Media", "Culture", "Startups"].map((tag) => (
+        <div className="pt-4 flex gap-x-5 gap-y-4 flex-wrap">
+          {["AI", "Youth", "Media", "Culture", "Startups"].map((tag, i) => (
             <span
               key={tag}
-              className="stamp text-ink-light/60 hover:text-coral hover:border-coral transition-colors cursor-default"
+              className={`stamp sketch sketch-sm ${["", "sketch-2", "sketch-3"][i % 3]} text-ink-light hover:text-coral transition-colors cursor-default`}
             >
               {tag}
             </span>

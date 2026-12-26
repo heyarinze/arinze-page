@@ -28,7 +28,7 @@ export default function Essays() {
     <section ref={sectionRef} className="max-w-5xl mx-auto px-6">
       <SectionHeader title="My Writing" glyph="▲" id="thoughts" description="Some ideas and experiences I made time to flesh out" />
 
-      <div className="carousel-fade flex gap-5 overflow-x-auto scrollbar-hide snap-x snap-mandatory pb-6 -mx-6 px-6">
+      <div className="carousel-fade flex gap-5 overflow-x-auto scrollbar-hide snap-x snap-mandatory scroll-px-6 pt-4 pb-8 -mx-6 px-6">
         {shelfData.published.map((item, i) => (
           <div
             key={item.title}
@@ -40,13 +40,8 @@ export default function Essays() {
                 href={item.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex h-[170px] flex-col px-6 py-5 rounded-lg transition-all duration-200
-                  bg-white/[0.35] backdrop-blur-[8px]
-                  border border-white/50
-                  shadow-[0_1px_8px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.6)]
-                  hover:bg-white/[0.5] hover:border-white/70
-                  hover:shadow-[0_8px_28px_rgba(0,0,0,0.10),inset_0_1px_0_rgba(255,255,255,0.8)]
-                  hover:-translate-y-1"
+                className={`group sketch ${["", "sketch-2", "sketch-3"][i % 3]} sketch-shade flex h-[170px] flex-col px-6 py-5
+                  bg-paper transition-all duration-200 hover:-translate-y-1`}
                 style={{ transform: `rotate(${i % 2 === 0 ? "-0.5" : "0.4"}deg)` }}
               >
                 <span className="text-[0.6rem] uppercase tracking-[0.15em] text-gold font-medium mb-2">
@@ -67,7 +62,7 @@ export default function Essays() {
       {/* Newsletter card */}
       <div className="mt-14 flex justify-center">
         <div
-          className="relative w-full max-w-xl border-2 border-ink px-6 py-9 sm:px-10 text-center text-ink shadow-[6px_6px_0_var(--color-ink)]"
+          className="sketch sketch-shade w-full max-w-xl px-6 py-9 sm:px-10 text-center text-ink"
           style={{
             background: "linear-gradient(160deg, #F2C14E 0%, #EF8E45 55%, #E8573A 100%)",
             transform: "rotate(-0.6deg)",
@@ -91,7 +86,7 @@ export default function Essays() {
             href="https://heyarinze.substack.com/"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-6 inline-block bg-ink px-8 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-cream transition-transform hover:-translate-y-0.5"
+            className="sketch sketch-sm mt-6 inline-block bg-ink px-8 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-cream transition-transform hover:-translate-y-0.5"
           >
             Visit →
           </a>

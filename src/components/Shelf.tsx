@@ -41,17 +41,20 @@ export default async function Shelf() {
               <span className="text-blue glyph text-sm">◎</span>
               On Repeat
             </h3>
-            <iframe
-              style={{ borderRadius: 12 }}
-              src="https://open.spotify.com/embed/playlist/2PTMvCdD7glCTeOTRJD9u6?utm_source=generator&si=2f18f04474a147aa"
-              width="100%"
-              height="352"
-              frameBorder="0"
-              allowFullScreen
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-              loading="lazy"
-              title="Spotify Playlist"
-            />
+            <div className="sketch sketch-shade bg-paper p-2.5">
+              <iframe
+                className="block"
+                style={{ borderRadius: 12 }}
+                src="https://open.spotify.com/embed/playlist/2PTMvCdD7glCTeOTRJD9u6?utm_source=generator&si=2f18f04474a147aa"
+                width="100%"
+                height="352"
+                frameBorder="0"
+                allowFullScreen
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"
+                title="Spotify Playlist"
+              />
+            </div>
           </div>
 
           {/* Current Games */}
@@ -60,7 +63,7 @@ export default async function Shelf() {
               <span className="text-purple glyph text-sm">⬢</span>
               Current Games
             </h3>
-            <div className="rounded-lg p-6 bg-ink border border-white/10 flex flex-col items-center justify-around gap-6 min-h-[300px]">
+            <div className="sketch sketch-2 sketch-shade p-6 bg-ink flex flex-col items-center justify-around gap-6 min-h-[300px]">
               {games.map((g) => (
                 <a
                   key={g.name}

@@ -2,13 +2,13 @@ import { SectionHeader } from "./Glyph";
 import projects from "@/data/projects.json";
 
 const accentColors = [
-  "border-l-coral",
-  "border-l-blue",
-  "border-l-gold",
-  "border-l-coral",
-  "border-l-blue",
-  "border-l-gold",
-  "border-l-coral",
+  "shadow-[inset_7px_0_0_var(--color-coral)]",
+  "shadow-[inset_7px_0_0_var(--color-blue)]",
+  "shadow-[inset_7px_0_0_var(--color-gold)]",
+  "shadow-[inset_7px_0_0_var(--color-coral)]",
+  "shadow-[inset_7px_0_0_var(--color-blue)]",
+  "shadow-[inset_7px_0_0_var(--color-gold)]",
+  "shadow-[inset_7px_0_0_var(--color-coral)]",
 ];
 
 const glyphMarkers = ["◆", "✦", "▲", "◎", "◇", "❋", "⬡"];
@@ -18,7 +18,7 @@ export default function Work() {
     <section className="max-w-5xl mx-auto px-6">
       <SectionHeader title="My Creations" glyph="◆" id="work" description="A portfolio of things I've built with friends" />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-8">
         {projects.map((project, i) => {
           const hasAcquired = project.dateRange.includes("Acquired");
           const statusColor = (project as { statusColor?: string }).statusColor;
@@ -26,16 +26,12 @@ export default function Work() {
           return (
             <div
               key={project.title}
-              className={`group border-l-4 ${accentColors[i % accentColors.length]} bg-cream/50 border border-ink/5 p-5 hover:bg-white/60 transition-all relative`}
+              className={`group sketch ${["", "sketch-2", "sketch-3"][i % 3]} sketch-shade ${accentColors[i % accentColors.length]} bg-paper py-5 pr-5 pl-7 transition-all`}
             >
-              {/* Glyph marker */}
-              <span className="absolute -left-3 top-4 bg-cream text-xs glyph text-ink-light/40 group-hover:text-coral transition-colors">
-                {glyphMarkers[i % glyphMarkers.length]}
-              </span>
-
               {/* Org & date */}
               <div className="flex items-center justify-between mb-2">
                 <span className="text-[0.65rem] uppercase tracking-widest text-ink-light/60">
+                  <span className="glyph mr-1.5 text-ink group-hover:text-coral">{glyphMarkers[i % glyphMarkers.length]}</span>
                   {project.organization}
                 </span>
                 <span
