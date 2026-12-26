@@ -414,3 +414,75 @@ a.accent-link:hover {
 @media (prefers-reduced-motion: reduce) {
   .book { transition: none; }
 }
+
+/* ── The cat ───────────────────────────────────────────────────
+   Only her fur takes clicks, so she never blocks the page around her. */
+.cat-solid {
+  pointer-events: auto;
+  cursor: grab;
+}
+.cat:focus-visible {
+  outline: 2px solid var(--color-coral);
+  outline-offset: 2px;
+}
+.cat-look {
+  translate: var(--look-x, 0) var(--look-y, 0);
+  transition: translate 0.2s ease-out;
+}
+/* One quick blink, then a slow one: cat for "I trust you" */
+@keyframes cat-blink {
+  0%, 38%, 41%, 78%, 90%, 100% { scale: 1 1; }
+  39.5%, 82%, 86% { scale: 1 0.06; }
+}
+.cat-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cat-blink 7s ease-in-out infinite;
+}
+@keyframes cat-tail {
+  0%, 60%, 100% { rotate: 0deg; }
+  72% { rotate: 7deg; }
+  86% { rotate: -4deg; }
+}
+.cat-tail {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  animation: cat-tail 4.5s ease-in-out infinite;
+}
+@keyframes cat-leg {
+  from { rotate: 23deg; }
+  to { rotate: -23deg; }
+}
+.cat-leg {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: cat-leg 0.55s ease-in-out infinite alternate;
+}
+.cat-leg-2 { animation-delay: -0.55s; }
+@keyframes cat-stride {
+  from { translate: 0 0; }
+  to { translate: 0 -1.5px; }
+}
+.cat-stride { animation: cat-stride 0.275s ease-in-out infinite alternate; }
+@keyframes cat-says {
+  from { opacity: 0; translate: 0 6px; }
+}
+.cat-says { animation: cat-says 0.25s ease-out; }
+@keyframes cat-heart {
+  0% { opacity: 0; translate: 0 0; }
+  20% { opacity: 1; }
+  100% { opacity: 0; translate: var(--drift, 0) -52px; }
+}
+.cat-heart {
+  position: absolute;
+  font-size: 1.1rem;
+  opacity: 0;
+  animation: cat-heart 1.6s ease-out;
+}
+.cat-heart:nth-child(1) { --drift: -16px; }
+.cat-heart:nth-child(2) { --drift: 4px; animation-delay: 0.25s; }
+.cat-heart:nth-child(3) { --drift: 22px; animation-delay: 0.5s; }
+@media (prefers-reduced-motion: reduce) {
+  .cat-blink, .cat-tail, .cat-says, .cat-heart { animation: none; }
+  .cat-look { transition: none; }
+}

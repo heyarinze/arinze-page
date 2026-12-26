@@ -7,11 +7,10 @@ import SideNav, { useSectionSpy } from "./SideNav";
 const links = [
   { label: "Home", href: "#home", glyph: "◎", hoverColor: "hover:text-[#E8573A]" },
   { label: "About", href: "#about", glyph: "△", hoverColor: "hover:text-[#E8A117]" },
+  { label: "Shelf", href: "#shelf", glyph: "✦", hoverColor: "hover:text-[#7C3AED]" },
   { label: "Path", href: "#career", glyph: "❖", hoverColor: "hover:text-[#0F766E]" },
   { label: "Writing", href: "#thoughts", glyph: "▲", hoverColor: "hover:text-[#2EA043]" },
   { label: "Creations", href: "#work", glyph: "◆", hoverColor: "hover:text-[#D4A017]" },
-  { label: "Extracurriculars", href: "#extracurriculars", glyph: "⬡", hoverColor: "hover:text-[#2563EB]" },
-  { label: "Shelf", href: "#shelf", glyph: "✦", hoverColor: "hover:text-[#7C3AED]" },
 ];
 
 export default function Navigation() {

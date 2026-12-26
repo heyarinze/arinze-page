@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { IBM_Plex_Mono, Playfair_Display, Caveat } from "next/font/google";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
+import Cat from "@/components/Cat";
 import Footer from "@/components/Footer";
 import FloatingAdinkra from "@/components/FloatingAdinkra";
 import ProgressBar from "@/components/ProgressBar";
@@ -63,6 +64,7 @@ export default function RootLayout({
         <Navigation />
         <main className="relative z-10 md:pl-12 xl:pl-0">{children}</main>
         <Footer />
+        <Cat />
       </body>
     </html>
   );
