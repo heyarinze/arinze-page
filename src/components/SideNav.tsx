@@ -5,9 +5,9 @@ import { useEffect, useState } from "react";
 
 const sections = [
   { id: "about", label: "About", glyph: "△", color: "#E8A117" },
-  { id: "thoughts", label: "Writing", glyph: "▲", color: "#2EA043" },
   { id: "map", label: "Homes", glyph: "◎", color: "#E8573A" },
   { id: "career", label: "Path", glyph: "❖", color: "#0F766E" },
+  { id: "thoughts", label: "Writing", glyph: "▲", color: "#2EA043" },
   { id: "work", label: "Creations", glyph: "◆", color: "#D4A017" },
   { id: "extracurriculars", label: "Extracurriculars", glyph: "⬡", color: "#2563EB" },
   { id: "shelf", label: "Shelf", glyph: "✦", color: "#7C3AED" },

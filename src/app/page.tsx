@@ -16,11 +16,11 @@ export default function Home() {
       <SectionDivider />
       <About />
       <SectionDivider />
-      <Essays />
-      <SectionDivider />
       <Timeline />
       <SectionDivider />
       <WorkHistory />
+      <SectionDivider />
+      <Essays />
       <SectionDivider />
       <Work />
       <SectionDivider />
