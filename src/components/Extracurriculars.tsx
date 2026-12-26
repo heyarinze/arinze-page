@@ -78,7 +78,7 @@ export default function Extracurriculars() {
         title="My Extracurriculars"
         glyph="⬡"
         id="extracurriculars"
-        description="Side quests and recognition along the way"
+        description="A few side quests"
       />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
