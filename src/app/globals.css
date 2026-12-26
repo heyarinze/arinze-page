@@ -238,3 +238,139 @@ a.accent-link:hover {
   animation: adinkra-rise linear infinite;
   will-change: transform, opacity;
 }
+
+/* ── Recent Reads: books on hand-inked shelves ──────────────── */
+.bookcase {
+  --book-h: 9rem;
+}
+@media (min-width: 640px) {
+  .bookcase { --book-h: 14rem; }
+}
+@media (min-width: 1024px) {
+  .bookcase { --book-h: 12.25rem; }
+}
+.bookcase-shelf {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  align-items: end;
+  height: calc(var(--book-h) + 2.5rem);
+  margin-bottom: 1.25rem;
+  padding: 0 1rem 5px;
+}
+.bookcase-shelf:first-child {
+  height: calc(var(--book-h) + 0.75rem);
+}
+/* The plank: an uneven ink outline, like a pen drew it */
+.bookcase-shelf::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 -5px;
+  height: 11px;
+  background: var(--color-cream);
+  border: 2px solid var(--color-ink);
+  border-radius: 40px 3px 60px 4px / 4px 8px 3px 9px;
+  rotate: -0.25deg;
+}
+.bookcase-shelf:nth-child(even)::before {
+  rotate: 0.25deg;
+}
+/* Pencil hatching under the plank, echoing the portrait */
+.bookcase-shelf::after {
+  content: '';
+  position: absolute;
+  inset: auto 0.75rem -17px;
+  height: 12px;
+  background: repeating-linear-gradient(
+    -58deg,
+    rgb(26 26 26 / 0.45) 0 1px,
+    transparent 1px 5px
+  );
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
+  mask-image: linear-gradient(to bottom, #000, transparent);
+}
+.book {
+  position: relative;
+  display: block;
+  transform-origin: bottom center;
+  transition: translate 0.25s ease, rotate 0.25s ease;
+}
+.bookcase-shelf:nth-child(odd) li:nth-child(2) .book { rotate: -1deg; }
+.bookcase-shelf:nth-child(even) li:nth-child(1) .book { rotate: 1deg; }
+.bookcase-shelf:nth-child(even) li:nth-child(3) .book { rotate: -0.8deg; }
+.book-cover {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 1.5px solid var(--color-ink);
+  border-radius: 2px 6px 5px 2px;
+  box-shadow: 4px 0 0 -1px rgb(26 26 26 / 0.14);
+}
+.book-cover img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: var(--book-h);
+}
+/* Spine crease */
+.book-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgb(255 255 255 / 0.2) 0,
+    rgb(0 0 0 / 0.22) 6px,
+    rgb(255 255 255 / 0.12) 9px,
+    transparent 14px
+  );
+}
+.book-note {
+  position: absolute;
+  z-index: 10;
+  bottom: calc(100% + 0.5rem);
+  left: 50%;
+  width: max-content;
+  max-width: 10rem;
+  translate: -50% 0;
+  padding: 0.4rem 0.6rem;
+  border-radius: 2px;
+  background: var(--color-ink);
+  color: var(--color-cream);
+  font-size: 0.7rem;
+  line-height: 1.35;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0.2s;
+}
+.book:focus-visible {
+  outline: 2px solid var(--color-coral);
+  outline-offset: 3px;
+}
+.bookcase .book:focus-visible {
+  translate: 0 -8px;
+  z-index: 2;
+  rotate: 0deg;
+}
+.book:focus-visible .book-note {
+  opacity: 1;
+  visibility: visible;
+}
+@media (hover: hover) {
+  .bookcase .book:hover {
+    translate: 0 -8px;
+    z-index: 2;
+    rotate: 0deg;
+  }
+  .book:hover .book-note {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .book { transition: none; }
+}
