@@ -94,10 +94,10 @@ export default function WorkHistory() {
   return (
     <section className="max-w-6xl mx-auto px-6">
       <SectionHeader
-        title="My Career"
+        title="My Path"
         glyph="❖"
         id="career"
-        description="My path so far"
+        description="What I've been up to"
       />
 
       <div className="carousel-fade flex items-center overflow-x-auto snap-x snap-mandatory scrollbar-hide pb-4 -mx-6 px-6">
