@@ -26,7 +26,7 @@ const caveat = Caveat({
 });
 
 const description =
-  "Youth culture marketing at Anthropic. Writing about AI, culture, and education.";
+  "Writer, designer, builder. Welcome to my digital living room.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.heyarinze.com"),
