@@ -30,13 +30,14 @@ function renderInlineLinks(text: string): React.ReactNode {
     return (
       <>
         {renderInlineLinks(parts[0])}
+        singing an original song while playing the keyboard{" "}
         <a
           href="https://www.youtube.com/watch?v=_YodZe1W-9Y&list=RD_YodZe1W-9Y&start_radio=1"
           target="_blank"
           rel="noopener noreferrer"
           className="text-coral hover:underline font-medium"
         >
-          singing an original song while playing the keyboard on a TEDx stage
+          on a TEDx stage
         </a>
         {renderInlineLinks(parts[1])}
       </>
