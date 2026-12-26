@@ -88,12 +88,12 @@ export default function Essays() {
             On adulting in the age of AI, modern loneliness, and late-stage capitalism
           </p>
           <a
-            href="https://heyarinze.substack.com/subscribe"
+            href="https://heyarinze.substack.com/"
             target="_blank"
             rel="noopener noreferrer"
             className="mt-6 inline-block bg-ink px-8 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-cream transition-transform hover:-translate-y-0.5"
           >
-            Subscribe →
+            Visit →
           </a>
           <p className="mt-4 text-xs font-medium">Join 1,000+ subscribers</p>
         </div>
