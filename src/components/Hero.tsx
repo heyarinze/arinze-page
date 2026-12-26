@@ -94,7 +94,7 @@ export default function Hero() {
 
         {/* Intro paragraph */}
         <div className="mt-8 max-w-xl relative">
-          <span className="margin-note hidden lg:block">welcome</span>
+          <span className="margin-note hidden xl:block">welcome</span>
           <p className="text-sm leading-relaxed text-ink-light">
             Welcome to my digital living room. This is where I share some of
             what I&apos;m building, reading, listening to, and thinking about.

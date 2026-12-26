@@ -61,7 +61,7 @@ export default function RootLayout({
         <ProgressBar />
         <FloatingAdinkra />
         <Navigation />
-        <main className="relative z-10">{children}</main>
+        <main className="relative z-10 md:pl-12 xl:pl-0">{children}</main>
         <Footer />
       </body>
     </html>

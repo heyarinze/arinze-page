@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import SideNav, { useSectionSpy } from "./SideNav";
 
 const links = [
   { label: "Home", href: "#home", glyph: "◎", hoverColor: "hover:text-[#E8573A]" },
@@ -15,68 +16,78 @@ const links = [
 
 export default function Navigation() {
   const [open, setOpen] = useState(false);
+  const { scrolled, active } = useSectionSpy();
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-cream/80 backdrop-blur-sm border-b border-ink/5">
-      <div className="max-w-5xl mx-auto px-6 py-3 flex items-center justify-between">
-        <a
-          href="#home"
-          className="flex items-center hover:opacity-80 transition-opacity"
-        >
-          <Image
-            id="nav-logo"
-            src="/favicon.ico"
-            alt="A.O."
-            width={28}
-            height={28}
-            className="rounded-sm"
-          />
-        </a>
+    <>
+      <SideNav visible={scrolled} active={active} />
+      {/* Top bar: always on phones; from md up it hands over to SideNav once you scroll */}
+      <nav
+        aria-label="Main"
+        className={`fixed top-0 left-0 right-0 z-50 bg-cream/80 backdrop-blur-sm border-b border-ink/5 md:pl-12 xl:pl-0 transition-[transform,visibility] duration-300 motion-reduce:transition-none ${
+          scrolled ? "md:-translate-y-full md:invisible" : ""
+        }`}
+      >
+        <div className="max-w-5xl mx-auto px-6 py-3 flex items-center justify-between">
+          <a
+            href="#home"
+            className="flex items-center hover:opacity-80 transition-opacity"
+          >
+            <Image
+              id="nav-logo"
+              src="/favicon.ico"
+              alt="A.O."
+              width={28}
+              height={28}
+              className="rounded-sm"
+            />
+          </a>
 
-        {/* Desktop */}
-        <div className="hidden sm:flex items-center gap-6">
-          {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className={`group flex items-center gap-1.5 text-xs uppercase tracking-widest text-ink-light ${link.hoverColor} transition-colors`}
-            >
-              <span className="glyph text-[10px] opacity-40 group-hover:opacity-100 transition-opacity">
-                {link.glyph}
-              </span>
-              {link.label}
-            </a>
-          ))}
+          {/* Desktop */}
+          <div className="hidden md:flex items-center gap-3 min-[840px]:gap-5 lg:gap-6">
+            {links.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className={`group flex items-center gap-1.5 text-xs uppercase tracking-widest text-ink-light ${link.hoverColor} transition-colors`}
+              >
+                <span className="glyph text-[10px] opacity-40 group-hover:opacity-100 transition-opacity">
+                  {link.glyph}
+                </span>
+                {link.label}
+              </a>
+            ))}
+          </div>
+
+          {/* Mobile toggle */}
+          <button
+            className="md:hidden text-ink p-1"
+            onClick={() => setOpen(!open)}
+            aria-label="Toggle menu"
+          >
+            <span className="text-lg">{open ? "✕" : "☰"}</span>
+          </button>
         </div>
 
-        {/* Mobile toggle */}
-        <button
-          className="sm:hidden text-ink p-1"
-          onClick={() => setOpen(!open)}
-          aria-label="Toggle menu"
-        >
-          <span className="text-lg">{open ? "✕" : "☰"}</span>
-        </button>
-      </div>
-
-      {/* Mobile menu */}
-      {open && (
-        <div className="sm:hidden bg-cream/95 backdrop-blur-sm border-b border-ink/5 px-6 pb-4">
-          {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setOpen(false)}
-              className={`block py-2 text-sm uppercase tracking-widest text-ink-light ${link.hoverColor} transition-colors`}
-            >
-              <span className="glyph text-xs mr-2 opacity-40">
-                {link.glyph}
-              </span>
-              {link.label}
-            </a>
-          ))}
-        </div>
-      )}
-    </nav>
+        {/* Mobile menu */}
+        {open && (
+          <div className="md:hidden bg-cream/95 backdrop-blur-sm border-b border-ink/5 px-6 pb-4">
+            {links.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className={`block py-2 text-sm uppercase tracking-widest text-ink-light ${link.hoverColor} transition-colors`}
+              >
+                <span className="glyph text-xs mr-2 opacity-40">
+                  {link.glyph}
+                </span>
+                {link.label}
+              </a>
+            ))}
+          </div>
+        )}
+      </nav>
+    </>
   );
 }
