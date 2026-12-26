@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { SectionHeader } from "./Glyph";
+import SwipeRow from "./SwipeRow";
 import shelfData from "@/data/shelf.json";
 
 export default function Essays() {
@@ -28,7 +29,7 @@ export default function Essays() {
     <section ref={sectionRef} className="max-w-5xl mx-auto px-6">
       <SectionHeader title="My Writing" glyph="▲" id="thoughts" description="Some ideas and experiences I made time to flesh out" />
 
-      <div className="carousel-fade flex gap-5 overflow-x-auto scrollbar-hide snap-x snap-mandatory scroll-px-6 pt-4 pb-8 -mx-6 px-6">
+      <SwipeRow label="writing" className="flex gap-5 pt-4 pb-8" tabPosition="top-[calc(50%-0.5rem)]">
         {shelfData.published.map((item, i) => (
           <div
             key={item.title}
@@ -57,7 +58,7 @@ export default function Essays() {
             </div>
           </div>
         ))}
-      </div>
+      </SwipeRow>
 
       {/* Newsletter card */}
       <div className="mt-14 flex justify-center">

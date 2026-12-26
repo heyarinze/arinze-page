@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import { SectionHeader } from "./Glyph";
+import SwipeRow from "./SwipeRow";
 
 interface Role {
   org: string;
@@ -101,7 +102,7 @@ export default function WorkHistory() {
         description="What I've been up to"
       />
 
-      <div className="carousel-fade flex items-center overflow-x-auto snap-x snap-mandatory scroll-px-6 scrollbar-hide pt-4 pb-8 -mx-6 px-6">
+      <SwipeRow label="of my path" className="flex items-center pt-4 pb-8" tabPosition="top-[calc(50%-0.5rem)]">
         {roles.map((role, i) => (
           <Fragment key={role.org}>
             {/* Arrow connector */}
@@ -181,7 +182,7 @@ export default function WorkHistory() {
             </div>
           </Fragment>
         ))}
-      </div>
+      </SwipeRow>
     </section>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { SectionHeader } from "./Glyph";
+import SwipeRow from "./SwipeRow";
 
 const places = [
   { city: "Aba", country: "Nigeria", rotation: "-1.5deg" },
@@ -81,7 +82,7 @@ export default function Timeline() {
 
       <div className="relative">
         {/* Postcard carousel */}
-        <div className="carousel-fade overflow-x-auto snap-x snap-mandatory scroll-px-6 scrollbar-hide -mt-4 pt-4 pb-7 -mx-6 px-6">
+        <SwipeRow label="homes" className="-mt-4 pt-4 pb-7" tabPosition="top-[6.25rem]">
           <div className="relative flex w-max gap-6">
             {/* Pen line the dots sit on */}
             <div className="sketch-line absolute top-[15px] left-0 right-0 opacity-40" />
@@ -140,12 +141,7 @@ export default function Timeline() {
               );
             })}
           </div>
-        </div>
-
-        {/* Swipe hint on mobile */}
-        <p className="sm:hidden text-center text-[0.55rem] uppercase tracking-[0.2em] text-coral/60 font-mono mt-6">
-          ← swipe →
-        </p>
+        </SwipeRow>
       </div>
     </section>
   );

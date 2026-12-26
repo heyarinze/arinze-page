@@ -233,6 +233,18 @@ a.accent-link:hover {
   }
 }
 
+/* ── Swipe tab: the arrow leans the way the row slides ──────── */
+@keyframes swipe-nudge {
+  0%, 60%, 100% { translate: 0; }
+  80% { translate: 6px; }
+}
+.swipe-nudge {
+  animation: swipe-nudge 2.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .swipe-nudge { animation: none; }
+}
+
 /* ── Current Games: fluorescent glow on hover ──────────────── */
 .game-tile img {
   transition: filter 0.35s ease, transform 0.35s ease;
