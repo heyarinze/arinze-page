@@ -24,7 +24,7 @@ export default function Navigation() {
       {/* Top bar: always on phones; from md up it hands over to SideNav once you scroll */}
       <nav
         aria-label="Main"
-        className={`fixed top-0 left-0 right-0 z-50 bg-cream/80 backdrop-blur-sm md:pl-12 xl:pl-0 transition-[transform,visibility] duration-300 motion-reduce:transition-none ${
+        className={`fixed top-0 left-0 right-0 z-50 bg-cream/80 backdrop-blur-sm md:pl-12 xl:pl-0 transition-[translate,visibility] duration-300 motion-reduce:transition-none ${
           scrolled ? "md:-translate-y-full md:invisible" : ""
         }`}
       >
