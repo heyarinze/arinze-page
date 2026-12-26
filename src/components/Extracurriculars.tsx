@@ -40,18 +40,6 @@ const extracurriculars: Extracurricular[] = [
     year: "2024",
   },
   {
-    role: "Kekere Storyteller Prize Winner",
-    org: "Africa No Filter",
-    orgLink: "https://africanofilter.org/what-we-do/community/grantees/kekere-storytellers-fund-champions-2023-2024/",
-    year: "2023",
-  },
-  {
-    role: "RIVET 20 Young Changemaker",
-    org: "RIVET",
-    orgLink: "https://rivet.org",
-    year: "2023",
-  },
-  {
     role: "Advisory Board Member",
     org: "Queer African Network",
     orgLink: "https://www.instagram.com/queerafricannetwork/?hl=en",
@@ -62,12 +50,6 @@ const extracurriculars: Extracurricular[] = [
     org: "Princess Diana Awards",
     orgLink: "https://diana-award.org.uk/blog/thanking-our-2021-diana-award-judging-panel-this-volunteers-week",
     year: "2021",
-  },
-  {
-    role: "Recipient",
-    org: "The Diana Award",
-    orgLink: "https://diana-award.org.uk",
-    year: "2017",
   },
 ];
 
