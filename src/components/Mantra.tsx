@@ -1,17 +1,17 @@
 export default function Mantra() {
   return (
-    <section className="max-w-5xl mx-auto px-6 py-20 text-center">
+    <section className="max-w-5xl mx-auto px-6 py-10 text-center">
       <p
-        className="font-display text-4xl sm:text-6xl lg:text-7xl font-normal italic tracking-tight text-ink/80 leading-tight select-none"
+        className="font-display text-lg sm:text-3xl lg:text-4xl font-normal italic tracking-tight text-ink/80 leading-tight select-none"
         style={{
           fontStyle: "italic",
         }}
       >
-        <span className="inline-block text-ink/20 text-2xl sm:text-4xl lg:text-5xl align-middle mr-3 sm:mr-4 not-italic">◎</span>
+        <span className="inline-block text-ink/20 text-xs sm:text-lg lg:text-2xl align-middle mr-1.5 sm:mr-2 not-italic">◎</span>
         esse quam videri
-        <span className="inline-block text-ink/20 text-2xl sm:text-4xl lg:text-5xl align-middle ml-3 sm:ml-4 not-italic">◎</span>
+        <span className="inline-block text-ink/20 text-xs sm:text-lg lg:text-2xl align-middle ml-1.5 sm:ml-2 not-italic">◎</span>
       </p>
-      <p className="mt-4 text-[0.6rem] uppercase tracking-[0.3em] text-ink-light/40 font-mono">
+      <p className="mt-2 text-[0.6rem] uppercase tracking-[0.3em] text-ink-light/40 font-mono">
         — to be, rather than to seem —
       </p>
     </section>
