@@ -37,7 +37,7 @@ export default function Footer() {
       <div className="max-w-5xl mx-auto px-6 pt-10 pb-36 flex flex-col sm:flex-row items-center justify-between gap-4">
         <p className="text-xs text-ink-light tracking-wide">
           <span className="glyph text-coral mr-1">◇</span>
-          designed and built by yours truly and his bestie, Claude
+          designed and built by yours truly + his bestie, Claude
         </p>
         <div className="flex items-center gap-6 flex-wrap justify-center">
           {socials.map((s) => (
