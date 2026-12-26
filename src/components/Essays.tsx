@@ -55,7 +55,7 @@ export default function Essays() {
                 <h3 className="text-sm font-medium text-ink leading-snug group-hover:text-gold transition-colors line-clamp-3">
                   {item.title}
                 </h3>
-                <span className="mt-auto inline-block text-xs text-ink-light/40 group-hover:text-gold group-hover:translate-x-1 transition-all">
+                <span className="mt-auto inline-block text-xs font-semibold text-ink group-hover:text-gold group-hover:translate-x-1 transition-all">
                   Read →
                 </span>
               </a>
