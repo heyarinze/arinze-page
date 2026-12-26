@@ -87,7 +87,7 @@ export default function Hero() {
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs uppercase tracking-widest text-ink-light/50 hover:text-coral transition-colors"
+                className="text-xs uppercase tracking-widest text-soft hover:text-coral transition-colors"
               >
                 {s.label} <span className="text-[10px]">→</span>
               </a>
@@ -106,7 +106,7 @@ export default function Hero() {
           </div>
 
           {/* Scroll hint */}
-          <div className="mt-16 flex items-center gap-2 text-ink-light/40">
+          <div className="mt-16 flex items-center gap-2 text-faint">
             <span className="text-xs uppercase tracking-widest">Scroll</span>
             <span className="text-sm animate-bounce">↓</span>
           </div>

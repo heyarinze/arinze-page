@@ -95,7 +95,7 @@ function Mouth({ x, y, mood }: { x: number; y: number; mood: Mood }) {
 function SittingCat({ happy, mood }: { happy: boolean; mood: Mood }) {
   return (
     <svg viewBox="0 0 130 152" className="block w-16 overflow-visible md:w-24" fill="none" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M22 148l5-7M30 149l5-7M38 150l5-7M46 150l5-7M54 150l5-7M62 150l5-7M70 150l5-7M78 150l5-7M86 149l5-7M94 148l5-7" stroke="#1a1a1a" opacity="0.45" />
+      <path d="M22 148l5-7M30 149l5-7M38 150l5-7M46 150l5-7M54 150l5-7M62 150l5-7M70 150l5-7M78 150l5-7M86 149l5-7M94 148l5-7" stroke="var(--ink)" opacity="0.45" />
       <g className="cat-solid">
         <path className="cat-tail" d="M84 133C104 140 119 130 115 113C112 102 118 95 123 101" stroke={FUR} strokeWidth="7.5" />
         <path d="M47 50C46 66 36 78 33 98C30 118 34 132 37 139C38 142 42 143 46 143H84C96 142 98 114 90 98C83 82 74 68 73 50Z" fill={FUR} />
@@ -105,17 +105,17 @@ function SittingCat({ happy, mood }: { happy: boolean; mood: Mood }) {
         <g className="cat-ear cat-ear-left" style={{ transformOrigin: "47px 24px" }}>
           <path d="M38 33C35 21 33 8 36 1C44 3 53 9 58 17Z" fill={FUR} />
           <path d="M39 7C38 13 40 20 43 25L53 17C49 12 44 8 39 7Z" fill={EAR} />
-          <path d="M36 25C33 14 32 5 34 -1C41 0 49 5 55 11" stroke="#1a1a1a" strokeWidth="0.8" />
+          <path d="M36 25C33 14 32 5 34 -1C41 0 49 5 55 11" stroke="var(--ink)" strokeWidth="0.8" />
         </g>
         <g className="cat-ear cat-ear-right" style={{ transformOrigin: "73px 24px" }}>
           <path d="M82 33C85 21 87 8 84 1C76 3 67 9 62 17Z" fill={FUR} />
           <path d="M81 7C82 13 80 20 77 25L67 17C71 12 76 8 81 7Z" fill={EAR} />
-          <path d="M84 25C87 14 88 5 86 -1C79 0 71 5 65 11" stroke="#1a1a1a" strokeWidth="0.8" />
+          <path d="M84 25C87 14 88 5 86 -1C79 0 71 5 65 11" stroke="var(--ink)" strokeWidth="0.8" />
         </g>
         <path d="M39 40C37 32 39 26 41 23C45 17 53 15 60 15C67 15 75 17 79 23C81 26 83 32 81 40C80 52 70 60 60 60C50 60 40 52 39 40Z" fill={FUR} />
       </g>
       {/* A second, looser pen line */}
-      <path d="M38 41C36 32 38 27 40 23M80 24C82 28 84 33 82 42M31 98C28 118 32 131 34 140M92 97C99 112 100 134 90 143" stroke="#1a1a1a" strokeWidth="0.8" />
+      <path d="M38 41C36 32 38 27 40 23M80 24C82 28 84 33 82 42M31 98C28 118 32 131 34 140M92 97C99 112 100 134 90 143" stroke="var(--ink)" strokeWidth="0.8" />
       {mood === 3 && (
         <path d="M46 60L37 62L43 69L33 72L39 79L29 83L35.5 89L27 95L33 100ZM74 60L83 62L77 69L87 72L81 79L92 83L85 89L97 95L90 100Z" fill={FUR} />
       )}
@@ -123,7 +123,7 @@ function SittingCat({ happy, mood }: { happy: boolean; mood: Mood }) {
       {!happy && <Lids left={50} right={70} y={38} mood={mood} />}
       <path d="M58 47.5H62L60 50Z" fill={NOSE} />
       <Mouth x={60} y={50} mood={mood} />
-      <path d="M45 49L26 46M45 51.5L27 54M75 49L94 46M75 51.5L93 54" stroke="#1a1a1a" strokeWidth="0.8" />
+      <path d="M45 49L26 46M45 51.5L27 54M75 49L94 46M75 51.5L93 54" stroke="var(--ink)" strokeWidth="0.8" />
     </svg>
   );
 }
@@ -143,7 +143,7 @@ function Leg({ x, y, far, step }: { x: number; y: number; far?: boolean; step: 1
 function WalkingCat({ happy, mood }: { happy: boolean; mood: Mood }) {
   return (
     <svg viewBox="0 0 176 124" className="block w-24 overflow-visible md:w-36" fill="none" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M46 123l4-4M62 123l4-4M78 123l4-4M94 123l4-4M110 123l4-4M126 123l4-4M142 123l4-4" stroke="#1a1a1a" opacity="0.35" />
+      <path d="M46 123l4-4M62 123l4-4M78 123l4-4M94 123l4-4M110 123l4-4M126 123l4-4M142 123l4-4" stroke="var(--ink)" opacity="0.35" />
       <g className="cat-solid cat-stride">
         <Leg x={68} y={70} step={2} far />
         <Leg x={126} y={70} step={1} far />
@@ -172,7 +172,7 @@ function WalkingCat({ happy, mood }: { happy: boolean; mood: Mood }) {
         {!happy && <Lids left={21} right={41} y={36} mood={mood} />}
         <path d="M29 45H33L31 47.5Z" fill={NOSE} />
         {mood >= 2 && !happy && <Mouth x={31} y={47} mood={mood} />}
-        <path d="M17 46L2 44M17 48.5L3 51" stroke="#1a1a1a" strokeWidth="0.8" />
+        <path d="M17 46L2 44M17 48.5L3 51" stroke="var(--ink)" strokeWidth="0.8" />
       </g>
     </svg>
   );

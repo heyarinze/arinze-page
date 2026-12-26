@@ -30,7 +30,7 @@ export default function Work() {
             >
               {/* Org & date */}
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[0.65rem] uppercase tracking-widest text-ink-light/60">
+                <span className="text-[0.65rem] uppercase tracking-widest text-soft">
                   <span className="glyph mr-1.5 text-ink group-hover:text-coral">{glyphMarkers[i % glyphMarkers.length]}</span>
                   {project.organization}
                 </span>
@@ -38,7 +38,7 @@ export default function Work() {
                   className={`text-[0.65rem] uppercase tracking-widest ${
                     hasAcquired && statusColor === "coral"
                       ? "text-coral font-medium"
-                      : "text-ink-light/40"
+                      : "text-faint"
                   }`}
                 >
                   {project.dateRange}
@@ -68,7 +68,7 @@ export default function Work() {
 
               {/* Link arrow */}
               {project.link && (
-                <span className="mt-3 inline-block text-xs text-ink-light/40 group-hover:text-coral group-hover:translate-x-1 transition-all">
+                <span className="mt-3 inline-block text-xs text-faint group-hover:text-coral group-hover:translate-x-1 transition-all">
                   →
                 </span>
               )}

@@ -132,7 +132,7 @@ export default function Timeline() {
 
                         {/* Country */}
                         <p className={`text-[0.75rem] uppercase tracking-[0.15em] font-mono mt-1.5 transition-colors duration-200 ${
-                          isHovered ? "text-ink-light/60" : "text-ink-light/40"
+                          isHovered ? "text-soft" : "text-faint"
                         }`}>
                           {place.country}
                         </p>

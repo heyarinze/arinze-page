@@ -165,7 +165,7 @@ export default function WorkHistory() {
 
                   {/* Kind tag */}
                   <div className="flex items-center justify-center text-[0.55rem] uppercase tracking-[0.18em] font-mono">
-                    <span className="text-ink-light/40">
+                    <span className="text-faint">
                       {role.kind === "study" ? "School" : "Work"}
                     </span>
                   </div>

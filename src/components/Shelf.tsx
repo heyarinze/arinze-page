@@ -63,7 +63,7 @@ export default async function Shelf() {
               <span className="text-purple glyph text-sm">⬢</span>
               Current Games
             </h3>
-            <div className="sketch sketch-2 sketch-shade p-6 bg-ink flex flex-col items-center justify-around gap-6 min-h-[300px]">
+            <div className="sketch sketch-2 sketch-shade p-6 bg-[#1a1a1a] flex flex-col items-center justify-around gap-6 min-h-[300px]">
               {games.map((g) => (
                 <a
                   key={g.name}

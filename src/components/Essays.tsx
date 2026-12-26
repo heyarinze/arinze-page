@@ -63,7 +63,7 @@ export default function Essays() {
       {/* Newsletter card */}
       <div className="mt-14 flex justify-center">
         <div
-          className="sketch sketch-shade w-full max-w-xl px-6 py-9 sm:px-10 text-center text-ink"
+          className="day sketch sketch-shade w-full max-w-xl px-6 py-9 sm:px-10 text-center text-ink"
           style={{
             background: "linear-gradient(160deg, #F2C14E 0%, #EF8E45 55%, #E8573A 100%)",
             transform: "rotate(-0.6deg)",

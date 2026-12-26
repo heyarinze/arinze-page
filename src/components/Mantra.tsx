@@ -12,7 +12,7 @@ export default function Mantra() {
         esse quam videri
         <span className="inline-block text-ink/20 text-xs sm:text-lg lg:text-2xl align-middle ml-1.5 sm:ml-2 not-italic">◎</span>
       </p>
-      <p className="mt-2 text-[0.6rem] uppercase tracking-[0.3em] text-ink-light/40 font-mono">
+      <p className="mt-2 text-[0.6rem] uppercase tracking-[0.3em] text-faint font-mono">
         — to be, rather than to seem —
       </p>
     </section>

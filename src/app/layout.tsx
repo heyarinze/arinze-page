@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Playfair_Display, Caveat } from "next/font/google";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
@@ -46,6 +46,14 @@ export const metadata: Metadata = {
     description,
     creator: "@heyarinze",
   },
+};
+
+export const viewport: Viewport = {
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f0eee6" },
+    { media: "(prefers-color-scheme: dark)", color: "#1d1b18" },
+  ],
 };
 
 export default function RootLayout({
