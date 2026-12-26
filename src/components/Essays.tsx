@@ -67,11 +67,10 @@ export default function Essays() {
       {/* Newsletter embed */}
       <div className="mt-12 flex justify-center">
         <iframe
-          src="https://heyarinze.substack.com/embed?transparent=1"
+          src="https://heyarinze.substack.com/embed"
           width="480"
           height="320"
-          className="max-w-full"
-          style={{ border: 0, background: "transparent" }}
+          className="max-w-full rounded-lg border border-ink/10 shadow-[0_2px_12px_rgba(0,0,0,0.08)]"
           frameBorder="0"
           scrolling="no"
           title="Subscribe to Arinze's newsletter"
