@@ -12,10 +12,10 @@ const socials = [
   { label: "Wabi", href: "https://wabi.ai/@heyarinze" },
 ];
 
-const orbitWords = [
-  { text: "ai", color: "text-blue" },
-  { text: "culture", color: "text-coral" },
-  { text: "education", color: "text-gold" },
+const roleWords = [
+  { text: "writer", color: "text-blue" },
+  { text: "designer", color: "text-coral" },
+  { text: "builder", color: "text-gold" },
 ];
 
 function FlashingWords() {
@@ -23,16 +23,16 @@ function FlashingWords() {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % orbitWords.length);
+      setActiveIndex((prev) => (prev + 1) % roleWords.length);
     }, 600);
     return () => clearInterval(interval);
   }, []);
 
   return (
     <>
-      {orbitWords.map((word, i) => (
+      {roleWords.map((word, i) => (
         <span key={word.text}>
-          {i > 0 && (i === orbitWords.length - 1 ? ", and " : ", ")}
+          {i > 0 && ", "}
           <span
             className={`font-bold transition-colors duration-200 ${
               i === activeIndex ? word.color : "text-ink"
@@ -74,9 +74,7 @@ export default function Hero() {
         {/* Tagline */}
         <p className="mt-6 text-sm sm:text-base text-ink-light tracking-wide max-w-lg">
           <span className="text-coral glyph mr-1">▲</span>
-          youth culture marketing at{" "}
-          <span className="font-bold text-ink">Anthropic</span>. writing about{" "}
-          <FlashingWords />.
+          <FlashingWords />
         </p>
 
         {/* Social icons */}
