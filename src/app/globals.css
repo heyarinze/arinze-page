@@ -440,6 +440,23 @@ a.accent-link:hover {
   translate: var(--look-x, 0) var(--look-y, 0);
   transition: translate 0.2s ease-out;
 }
+/* The longer she's ignored: ears flatten, tail lashes, steps quicken */
+.cat-ear { transition: rotate 0.4s ease-out; }
+.cat-ear-left { rotate: calc(-1deg * var(--ears, 0)); }
+.cat-ear-right { rotate: calc(1deg * var(--ears, 0)); }
+.cat[data-mood="1"] { --ears: 10; }
+.cat[data-mood="1"] .cat-tail { animation-duration: 3s; }
+.cat[data-mood="2"] { --ears: 26; --lash: 1.6; }
+.cat[data-mood="2"] .cat-tail { animation-duration: 1.5s; }
+.cat[data-mood="2"] .cat-leg { animation-duration: 0.4s; }
+.cat[data-mood="3"] { --ears: 44; --lash: 2.2; }
+.cat[data-mood="3"] .cat-tail { animation-duration: 0.8s; }
+.cat[data-mood="3"] .cat-leg { animation-duration: 0.3s; }
+@keyframes cat-hiss {
+  from { rotate: -1.5deg; }
+  to { rotate: 1.5deg; }
+}
+.cat-hiss { animation: cat-hiss 0.09s linear 8 alternate; }
 /* One quick blink, then a slow one: cat for "I trust you" */
 @keyframes cat-blink {
   0%, 38%, 41%, 78%, 90%, 100% { scale: 1 1; }
@@ -452,8 +469,8 @@ a.accent-link:hover {
 }
 @keyframes cat-tail {
   0%, 60%, 100% { rotate: 0deg; }
-  72% { rotate: 7deg; }
-  86% { rotate: -4deg; }
+  72% { rotate: calc(7deg * var(--lash, 1)); }
+  86% { rotate: calc(-4deg * var(--lash, 1)); }
 }
 .cat-tail {
   transform-box: fill-box;
@@ -495,5 +512,6 @@ a.accent-link:hover {
 .cat-heart:nth-child(3) { --drift: 22px; animation-delay: 0.5s; }
 @media (prefers-reduced-motion: reduce) {
   .cat-blink, .cat-tail, .cat-says, .cat-heart { animation: none; }
-  .cat-look { transition: none; }
+  .cat-hiss { animation: none; }
+  .cat-look, .cat-ear { transition: none; }
 }
