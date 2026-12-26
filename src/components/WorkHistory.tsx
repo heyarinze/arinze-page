@@ -97,7 +97,7 @@ export default function WorkHistory() {
         title="My Career"
         glyph="❖"
         id="career"
-        description="The path I'm walking"
+        description="My path so far"
       />
 
       <div className="carousel-fade flex items-center overflow-x-auto snap-x snap-mandatory scrollbar-hide pb-4 -mx-6 px-6">
