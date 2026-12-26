@@ -176,7 +176,7 @@ export default function WorkHistory() {
 
                 {/* Note ribbon */}
                 {role.note && (
-                  <p className="mt-2 text-[0.5rem] uppercase tracking-[0.2em] font-mono text-ink-light/35">
+                  <p className={`mt-2 text-[0.5rem] uppercase tracking-[0.2em] font-mono font-semibold ${role.kind === "study" ? "text-blue" : "text-coral"}`}>
                     — {role.note} —
                   </p>
                 )}
