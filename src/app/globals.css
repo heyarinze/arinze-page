@@ -81,10 +81,12 @@
     --ink-light: #4a4a4a;
     --cream: #f0eee6;
   }
-  /* A chalk outline, so a black cat shows up at night */
-  .cat svg {
-    filter: drop-shadow(0.4px 0 0 var(--ink)) drop-shadow(-0.4px 0 0 var(--ink))
-      drop-shadow(0 0.4px 0 var(--ink)) drop-shadow(0 -0.4px 0 var(--ink));
+  /* A chalk outline, so a black cat shows up at night (Safari ignores filters here) */
+  .cat { --chalk: var(--ink); }
+  .cat-fur {
+    stroke: var(--ink);
+    stroke-width: 1;
+    stroke-opacity: 1;
   }
 }
 /* Embeds bring their own background */
