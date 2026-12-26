@@ -107,77 +107,76 @@ export default function WorkHistory() {
           <Fragment key={role.org}>
             {/* Arrow connector */}
             {i > 0 && (
-              <span
-                className="shrink-0 px-1.5 sm:px-2 text-coral/50 text-xl select-none"
-                aria-hidden="true"
-              >
-                ←
+              <span data-card className="shrink-0 px-1.5 sm:px-2 text-coral/50 text-xl select-none" aria-hidden="true">
+                <span className="card-in block">←</span>
               </span>
             )}
 
-            <div className="relative shrink-0 snap-start w-[12.5rem]">
-              {/* Tape strip */}
-              <div
-                className="absolute -top-2 left-1/2 z-20 w-12 h-4 bg-cream/90 border border-ink/50 rounded-[2px_1px_3px_1px]"
-                style={{ transform: `translateX(-50%) rotate(${i % 2 === 0 ? 2 : -2}deg)` }}
-              />
-
-              {/* Card */}
-              <div
-                className={`sketch ${["", "sketch-2", "sketch-3"][i % 3]} sketch-shade pt-6 pb-4 px-5 text-center
-                  bg-paper transition-all duration-300 hover:-translate-y-1`}
-                style={{ transform: `rotate(${role.rotation})` }}
-              >
-                {/* Logo */}
+            <div data-card className="shrink-0 snap-start w-[12.5rem]">
+              <div className="card-in relative">
+                {/* Tape strip */}
                 <div
-                  className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-[10px_12px_9px_13px] border-[1.5px] border-ink overflow-hidden"
-                  style={{ backgroundColor: role.logoBg ?? "#ffffff" }}
+                  className="absolute -top-2 left-1/2 z-20 w-12 h-4 bg-cream/90 border border-ink/50 rounded-[2px_1px_3px_1px]"
+                  style={{ transform: `translateX(-50%) rotate(${i % 2 === 0 ? 2 : -2}deg)` }}
+                />
+
+                {/* Card */}
+                <div
+                  className={`sketch ${["", "sketch-2", "sketch-3"][i % 3]} sketch-shade pt-6 pb-4 px-5 text-center
+                    bg-paper transition-all duration-300 hover:-translate-y-1`}
+                  style={{ transform: `rotate(${role.rotation})` }}
                 >
-                  {role.logo ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={role.logo}
-                      alt={`${role.org} logo`}
-                      className={`${role.logoClass ?? "h-8 w-8"} object-contain`}
-                    />
-                  ) : (
-                    <span className="font-display text-base font-bold text-ink">
-                      {role.mono}
+                  {/* Logo */}
+                  <div
+                    className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-[10px_12px_9px_13px] border-[1.5px] border-ink overflow-hidden"
+                    style={{ backgroundColor: role.logoBg ?? "#ffffff" }}
+                  >
+                    {role.logo ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={role.logo}
+                        alt={`${role.org} logo`}
+                        className={`${role.logoClass ?? "h-8 w-8"} object-contain`}
+                      />
+                    ) : (
+                      <span className="font-display text-base font-bold text-ink">
+                        {role.mono}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Period */}
+                  <p className={`text-[0.65rem] uppercase tracking-[0.18em] font-mono ${role.kind === "study" ? "text-gold" : "text-coral"}`}>
+                    {role.period}
+                  </p>
+
+                  {/* Org */}
+                  <h3 className="font-display text-base tracking-tight text-ink mt-1.5 leading-tight">
+                    {role.org}
+                  </h3>
+
+                  {/* Title */}
+                  <p className="text-[0.7rem] text-ink-light leading-snug mt-1 min-h-[2.2rem]">
+                    {role.title}
+                  </p>
+
+                  {/* Divider */}
+                  <div className="sketch-line w-10 mx-auto my-1.5 opacity-40" />
+
+                  {/* Kind tag */}
+                  <div className="flex items-center justify-center text-[0.55rem] uppercase tracking-[0.18em] font-mono">
+                    <span className="text-ink-light/40">
+                      {role.kind === "study" ? "School" : "Work"}
                     </span>
+                  </div>
+
+                  {/* Note ribbon */}
+                  {role.note && (
+                    <p className={`mt-2 text-[0.5rem] uppercase tracking-[0.2em] font-mono font-semibold ${role.kind === "study" ? "text-blue" : "text-coral"}`}>
+                      — {role.note} —
+                    </p>
                   )}
                 </div>
-
-                {/* Period */}
-                <p className={`text-[0.65rem] uppercase tracking-[0.18em] font-mono ${role.kind === "study" ? "text-gold" : "text-coral"}`}>
-                  {role.period}
-                </p>
-
-                {/* Org */}
-                <h3 className="font-display text-base tracking-tight text-ink mt-1.5 leading-tight">
-                  {role.org}
-                </h3>
-
-                {/* Title */}
-                <p className="text-[0.7rem] text-ink-light leading-snug mt-1 min-h-[2.2rem]">
-                  {role.title}
-                </p>
-
-                {/* Divider */}
-                <div className="sketch-line w-10 mx-auto my-1.5 opacity-40" />
-
-                {/* Kind tag */}
-                <div className="flex items-center justify-center text-[0.55rem] uppercase tracking-[0.18em] font-mono">
-                  <span className="text-ink-light/40">
-                    {role.kind === "study" ? "School" : "Work"}
-                  </span>
-                </div>
-
-                {/* Note ribbon */}
-                {role.note && (
-                  <p className={`mt-2 text-[0.5rem] uppercase tracking-[0.2em] font-mono font-semibold ${role.kind === "study" ? "text-blue" : "text-coral"}`}>
-                    — {role.note} —
-                  </p>
-                )}
               </div>
             </div>
           </Fragment>

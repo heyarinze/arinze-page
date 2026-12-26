@@ -2,7 +2,10 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-/** A sideways-scrolling row, with hand-drawn tabs at its edges while there's more to see. */
+/**
+ * A sideways-scrolling row, with hand-drawn tabs at its edges while there's more to see.
+ * Children marked `data-card` slide their `.card-in` content in when they first appear.
+ */
 export default function SwipeRow({
   label,
   className = "",
@@ -36,6 +39,27 @@ export default function SwipeRow({
       resize.disconnect();
       row.removeEventListener("scroll", update);
     };
+  }, []);
+
+  // Deal each card in the first time it comes into view, down the page or along the row
+  useEffect(() => {
+    const row = rowRef.current;
+    if (!row) return;
+    const seen = new IntersectionObserver(
+      (entries) => {
+        entries
+          .filter((entry) => entry.isIntersecting)
+          .forEach(({ target }, i) => {
+            const card = target as HTMLElement;
+            card.style.setProperty("--deal", `${i * 90}ms`);
+            card.dataset.in = "";
+            seen.unobserve(card);
+          });
+      },
+      { threshold: 0.2 }
+    );
+    row.querySelectorAll("[data-card]").forEach((card) => seen.observe(card));
+    return () => seen.disconnect();
   }, []);
 
   const slide = (direction: 1 | -1) => {

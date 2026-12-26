@@ -219,6 +219,12 @@ a.accent-link:hover {
 .card-enter {
   animation: card-slide-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
+[data-card] > .card-in {
+  opacity: 0;
+}
+[data-card][data-in] > .card-in {
+  animation: card-slide-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--deal, 0ms) both;
+}
 .card-bob {
   animation: card-float 5.5s ease-in-out infinite;
   will-change: transform;
@@ -229,6 +235,11 @@ a.accent-link:hover {
     animation: none;
   }
   .card-enter {
+    opacity: 1;
+  }
+  [data-card] > .card-in,
+  [data-card][data-in] > .card-in {
+    animation: none;
     opacity: 1;
   }
 }

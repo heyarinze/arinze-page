@@ -92,49 +92,52 @@ export default function Timeline() {
               return (
                 <div
                   key={place.city}
-                  className="flex flex-col items-center shrink-0 relative cursor-default snap-start"
+                  data-card
+                  className="shrink-0 cursor-default snap-start"
                   onMouseEnter={() => setHoveredIndex(i)}
                   onMouseLeave={() => setHoveredIndex(null)}
                 >
-                  {/* Dot on the wire + compass ring on hover */}
-                  <div className="relative z-10 mb-4 flex h-9 w-9 items-center justify-center">
-                    {isHovered && <CompassRing />}
-                    <div
-                      className={`rounded-full border-[1.5px] transition-all duration-300 ${
-                        place.isCurrent
-                          ? "border-ink bg-coral"
-                          : "border-ink bg-cream"
-                      } ${isHovered ? "w-[13px] h-[13px]" : "w-[9px] h-[9px]"}`}
-                    />
-                  </div>
+                  <div className="card-in relative flex flex-col items-center">
+                    {/* Dot on the wire + compass ring on hover */}
+                    <div className="relative z-10 mb-4 flex h-9 w-9 items-center justify-center">
+                      {isHovered && <CompassRing />}
+                      <div
+                        className={`rounded-full border-[1.5px] transition-all duration-300 ${
+                          place.isCurrent
+                            ? "border-ink bg-coral"
+                            : "border-ink bg-cream"
+                        } ${isHovered ? "w-[13px] h-[13px]" : "w-[9px] h-[9px]"}`}
+                      />
+                    </div>
 
-                  {/* Tape strip */}
-                  <div className="relative">
-                    <div
-                      className="absolute -top-2 left-1/2 z-20 w-12 h-4 bg-cream/90 border border-ink/50 rounded-[2px_1px_3px_1px]"
-                      style={{ transform: `translateX(-50%) rotate(${i % 2 === 0 ? 2 : -2}deg)` }}
-                    />
+                    {/* Tape strip */}
+                    <div className="relative">
+                      <div
+                        className="absolute -top-2 left-1/2 z-20 w-12 h-4 bg-cream/90 border border-ink/50 rounded-[2px_1px_3px_1px]"
+                        style={{ transform: `translateX(-50%) rotate(${i % 2 === 0 ? 2 : -2}deg)` }}
+                      />
 
-                    {/* Postcard */}
-                    <div
-                      className={`sketch ${["", "sketch-2", "sketch-3"][i % 3]} sketch-shade w-[10.5rem] sm:w-[11rem] pt-6 pb-4 px-5 text-center transition-all duration-300 bg-paper`}
-                      style={{ transform: `rotate(${place.rotation})${isHovered ? " scale(1.05)" : ""}` }}
-                    >
-                      {/* City name */}
-                      <p className={`text-base font-display tracking-tight leading-tight transition-colors duration-200 relative z-10 ${
-                        place.isCurrent ? "font-semibold text-ink" : isHovered ? "text-ink font-medium" : "text-ink-light"
-                      }`}>
-                        {place.city}
-                        {place.city === "Stanford" && <StanfordTree />}
-                      </p>
+                      {/* Postcard */}
+                      <div
+                        className={`sketch ${["", "sketch-2", "sketch-3"][i % 3]} sketch-shade w-[10.5rem] sm:w-[11rem] pt-6 pb-4 px-5 text-center transition-all duration-300 bg-paper`}
+                        style={{ transform: `rotate(${place.rotation})${isHovered ? " scale(1.05)" : ""}` }}
+                      >
+                        {/* City name */}
+                        <p className={`text-base font-display tracking-tight leading-tight transition-colors duration-200 relative z-10 ${
+                          place.isCurrent ? "font-semibold text-ink" : isHovered ? "text-ink font-medium" : "text-ink-light"
+                        }`}>
+                          {place.city}
+                          {place.city === "Stanford" && <StanfordTree />}
+                        </p>
 
-                      {/* Country */}
-                      <p className={`text-[0.75rem] uppercase tracking-[0.15em] font-mono mt-1.5 transition-colors duration-200 ${
-                        isHovered ? "text-ink-light/60" : "text-ink-light/40"
-                      }`}>
-                        {place.country}
-                      </p>
+                        {/* Country */}
+                        <p className={`text-[0.75rem] uppercase tracking-[0.15em] font-mono mt-1.5 transition-colors duration-200 ${
+                          isHovered ? "text-ink-light/60" : "text-ink-light/40"
+                        }`}>
+                          {place.country}
+                        </p>
 
+                      </div>
                     </div>
                   </div>
                 </div>
