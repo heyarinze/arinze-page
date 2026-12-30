@@ -5,16 +5,33 @@ import { SectionHeader } from "./Glyph";
 import SwipeRow from "./SwipeRow";
 
 const places = [
-  { city: "Aba", country: "Nigeria", rotation: "-1.5deg" },
-  { city: "Grand Baie", country: "Mauritius", rotation: "1deg" },
-  { city: "Enugu", country: "Nigeria", rotation: "0.8deg" },
-  { city: "London", country: "UK", rotation: "-0.5deg" },
-  { city: "Accra", country: "Ghana", rotation: "1.5deg" },
-  { city: "Nairobi", country: "Kenya", rotation: "-1deg" },
-  { city: "Lagos", country: "Nigeria", rotation: "0.5deg" },
-  { city: "Stanford", country: "USA", rotation: "-0.8deg" },
-  { city: "Oakland", country: "USA", isCurrent: true, rotation: "1.2deg" },
+  { city: "Oakland", country: "USA", years: "2026–present", isCurrent: true, rotation: "1.2deg" },
+  { city: "Stanford", country: "USA", years: "2024–2026", rotation: "-0.8deg" },
+  { city: "Lagos", country: "Nigeria", years: "2024", rotation: "0.5deg" },
+  { city: "Nairobi", country: "Kenya", years: "2022–2024", rotation: "-1deg" },
+  { city: "Accra", country: "Ghana", years: "2021–2022", rotation: "1.5deg" },
+  { city: "London", country: "UK", years: "2020–2021", rotation: "-0.5deg" },
+  { city: "Enugu", country: "Nigeria", years: "2020", rotation: "0.8deg" },
+  { city: "Grand Baie", country: "Mauritius", years: "2016–2020", rotation: "1deg" },
+  { city: "Aba", country: "Nigeria", years: "1998–2015", rotation: "-1.5deg" },
 ];
+
+/** Where they live now: a map pin standing on the line, sending out a double beep. */
+function GpsPin() {
+  return (
+    <svg className="gps absolute left-1/2 top-1/2 h-16 w-16 -translate-x-1/2 -translate-y-1/2 overflow-visible" viewBox="-32 -32 64 64" aria-hidden="true">
+      <circle className="gps-ring fill-none stroke-coral" r="21" strokeWidth="2" />
+      <circle className="gps-ring gps-ring-2 fill-none stroke-coral" r="21" strokeWidth="2" />
+      <path
+        className="fill-coral stroke-ink"
+        d="M0 1C-2.600-5.200-9.200-9.600-9-17.200-8.800-22.600-4.800-26.200.2-26.100 5.400-26 9.200-22.200 9.100-17 9-9.600 2.400-5 0 1Z"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <circle className="gps-light fill-cream stroke-ink" cy="-17" r="3.4" strokeWidth="1.3" />
+    </svg>
+  );
+}
 
 function CompassRing() {
   return (
@@ -82,7 +99,7 @@ export default function Timeline() {
 
       <div className="relative">
         {/* Postcard carousel */}
-        <SwipeRow label="homes" className="-mt-4 pt-4 pb-7" tabPosition="top-[6.25rem]">
+        <SwipeRow label="homes" className="-mt-4 pt-4 pb-7" tabPosition="top-[7.9rem]">
           <div className="relative flex w-max gap-6">
             {/* Pen line the dots sit on */}
             <div className="sketch-line absolute top-[15px] left-0 right-0 opacity-40" />
@@ -98,16 +115,16 @@ export default function Timeline() {
                   onMouseLeave={() => setHoveredIndex(null)}
                 >
                   <div className="card-in relative flex flex-col items-center">
-                    {/* Dot on the wire + compass ring on hover */}
+                    {/* Dot (or GPS pin) on the wire + compass ring on hover */}
                     <div className="relative z-10 mb-4 flex h-9 w-9 items-center justify-center">
                       {isHovered && <CompassRing />}
-                      <div
-                        className={`rounded-full border-[1.5px] transition-all duration-300 ${
-                          place.isCurrent
-                            ? "border-ink bg-coral"
-                            : "border-ink bg-cream"
-                        } ${isHovered ? "w-[13px] h-[13px]" : "w-[9px] h-[9px]"}`}
-                      />
+                      {place.isCurrent ? (
+                        <GpsPin />
+                      ) : (
+                        <div
+                          className={`rounded-full border-[1.5px] border-ink bg-cream transition-all duration-300 ${isHovered ? "w-[13px] h-[13px]" : "w-[9px] h-[9px]"}`}
+                        />
+                      )}
                     </div>
 
                     {/* Tape strip */}
@@ -137,6 +154,14 @@ export default function Timeline() {
                           {place.country}
                         </p>
 
+                        <div className="mx-auto my-2 h-px w-8 bg-ink/20" />
+
+                        {/* Years */}
+                        <p className={`text-[0.7rem] uppercase tracking-[0.15em] font-mono whitespace-nowrap transition-colors duration-200 ${
+                          isHovered ? "text-ink" : "text-soft"
+                        }`}>
+                          {place.years}
+                        </p>
                       </div>
                     </div>
                   </div>

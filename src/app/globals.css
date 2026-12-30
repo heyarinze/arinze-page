@@ -306,6 +306,27 @@ a.accent-link:hover {
   }
 }
 
+/* ── Homes: the GPS pin's double beep ───────────────────────── */
+.gps-ring {
+  opacity: 0;
+  animation: gps-beep 2.4s ease-out infinite;
+}
+.gps-ring-2 { animation-delay: 0.35s; }
+.gps-light { animation: gps-light 2.4s linear infinite; }
+@keyframes gps-beep {
+  0% { transform: scale(0.1); opacity: 0.95; }
+  55%, 100% { transform: scale(1); opacity: 0; }
+}
+@keyframes gps-light {
+  0%, 7%, 15%, 22%, 100% { fill: var(--cream); }
+  2%, 5%, 17%, 20% { fill: var(--gold); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gps-ring { animation: none; opacity: 0.45; }
+  .gps-ring-2 { transform: scale(0.55); }
+  .gps-light { animation: none; }
+}
+
 /* ── Swipe tab: the arrow leans the way the row slides ──────── */
 @keyframes swipe-nudge {
   0%, 60%, 100% { translate: 0; }
