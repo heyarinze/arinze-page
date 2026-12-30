@@ -9,9 +9,10 @@ const accentColors = [
   "shadow-[inset_7px_0_0_var(--color-blue)]",
   "shadow-[inset_7px_0_0_var(--color-gold)]",
   "shadow-[inset_7px_0_0_var(--color-coral)]",
+  "shadow-[inset_7px_0_0_var(--color-blue)]",
 ];
 
-const glyphMarkers = ["◆", "✦", "▲", "◎", "◇", "❋", "⬡"];
+const glyphMarkers = ["◆", "✦", "▲", "◎", "◇", "❋", "⬡", "❖"];
 
 export default function Work() {
   return (
