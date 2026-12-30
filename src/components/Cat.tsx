@@ -95,38 +95,42 @@ function Mouth({ x, y, mood }: { x: number; y: number; mood: Mood }) {
 function SittingCat({ happy, mood }: { happy: boolean; mood: Mood }) {
   return (
     <svg viewBox="0 0 130 152" className="block w-16 overflow-visible md:w-24" fill="none" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M22 148l5-7M30 149l5-7M38 150l5-7M46 150l5-7M54 150l5-7M62 150l5-7M70 150l5-7M78 150l5-7M86 149l5-7M94 148l5-7" stroke="var(--ink)" opacity="0.45" />
+      <path d="M12 149l5-7M20 150l5-7M28 151l5-7M36 151l5-7M44 151l5-7M52 151l5-7M60 151l5-7M68 151l5-7M76 151l5-7M84 151l5-7M92 150l5-7M100 149l5-7" stroke="var(--ink)" opacity="0.45" />
       <g className="cat-solid">
         <g className="cat-tail">
-          <path d="M84 133C104 140 119 130 115 113C112 102 118 95 123 101" stroke="var(--chalk, transparent)" strokeWidth="9.5" />
-          <path d="M84 133C104 140 119 130 115 113C112 102 118 95 123 101" stroke={FUR} strokeWidth="7.5" />
+          <path d="M92 136C112 143 127 132 122 115C119 104 124 96 130 102" stroke="var(--chalk, transparent)" strokeWidth="12" />
+          <path d="M92 136C112 143 127 132 122 115C119 104 124 96 130 102" stroke={FUR} strokeWidth="10" />
         </g>
-        <path className="cat-fur" d="M47 50C46 66 36 78 33 98C30 118 34 132 37 139C38 142 42 143 46 143H84C96 142 98 114 90 98C83 82 74 68 73 50Z" fill={FUR} />
-        <path className="cat-fur" d="M42 145C36 145 36 137 43 137H54C60 138 60 145 55 145ZM64 145C59 145 59 138 65 137H76C83 137 83 145 77 145Z" fill={FUR} stroke="#f0eee6" strokeOpacity="0.45" strokeWidth="0.8" />
-        <path d="M59.5 103C59 116 59 126 59 136M82 106C74 110 71 124 75 133M47 74l-4 7M73 74l3 7M40 100l-2 9M44 104l-2 9M86 100l3 8" stroke="#f0eee6" strokeWidth="0.9" opacity="0.5" />
-        <path d="M51 56C50 64 52 70 54 75L56 72L58 81L60.5 75L63 80L64.5 72L67 74C69 69 70 63 69 56Z" fill={WHITE} />
-        <g className="cat-ear cat-ear-left" style={{ transformOrigin: "47px 24px" }}>
-          <path className="cat-fur" d="M38 33C35 21 33 8 36 1C44 3 53 9 58 17Z" fill={FUR} />
-          <path d="M39 7C38 13 40 20 43 25L53 17C49 12 44 8 39 7Z" fill={EAR} />
-          <path d="M36 25C33 14 32 5 34 -1C41 0 49 5 55 11" stroke="var(--ink)" strokeWidth="0.8" />
+        {/* Raised fur, behind her body */}
+        {mood === 3 && (
+          <path className="cat-fur" d="M38 60L27 62L33 69L22 72L28 80L15 84L22 91L9 97L20 103L40 103L50 60ZM78 60L89 62L83 69L94 72L88 80L101 84L94 91L107 97L96 103L76 103L66 60Z" fill={FUR} />
+        )}
+        {/* Round haunches, soft shoulders */}
+        <path className="cat-fur" d="M37 50C35 62 26 74 20 92C13 112 13 134 22 141C25 143.5 29 144 34 144H82C87 144 91 143.5 94 141C103 134 103 112 96 92C90 74 81 62 79 50Z" fill={FUR} />
+        <path className="cat-fur" d="M28 146C20 146 19 137 27 136.500H36C43 137.5 43 146 37 146ZM88 146C96 146 97 137 89 136.500H80C73 137.5 73 146 79 146Z" fill={FUR} stroke="#f0eee6" strokeOpacity="0.4" strokeWidth="0.8" />
+        <path className="cat-fur" d="M45 147C37.5 147 37.5 137.5 45 137H51C58 137.5 58 147 51.5 147ZM71 147C78.5 147 78.5 137.5 71 137H65C58 137.5 58 147 64.5 147Z" fill={FUR} stroke="#f0eee6" strokeOpacity="0.45" strokeWidth="0.8" />
+        <path d="M58 116V136M22 131C18 116 25 104 37 105M94 131C98 116 91 104 79 105" stroke="#f0eee6" strokeWidth="0.9" opacity="0.4" />
+        <path d="M43 57C40 66 42 74 46 80L49 76L51.5 87L55 80L58 88L61 80L64.5 87L67 76L70 80C74 74 76 66 73 57Z" fill={WHITE} />
+        <g className="cat-ear cat-ear-left" style={{ transformOrigin: "44px 24px" }}>
+          <path className="cat-fur" d="M33 35C30 22 28 9 31 2C40 4 51 10 56 18Z" fill={FUR} />
+          <path d="M34.5 8C33.5 14 36 21 39.5 26L51 18C46 13 40 9 34.5 8Z" fill={EAR} />
+          <path d="M31 27C28 15 27 6 29 0C37 1 46 6 52 12" stroke="var(--ink)" strokeWidth="0.8" />
         </g>
-        <g className="cat-ear cat-ear-right" style={{ transformOrigin: "73px 24px" }}>
-          <path className="cat-fur" d="M82 33C85 21 87 8 84 1C76 3 67 9 62 17Z" fill={FUR} />
-          <path d="M81 7C82 13 80 20 77 25L67 17C71 12 76 8 81 7Z" fill={EAR} />
-          <path d="M84 25C87 14 88 5 86 -1C79 0 71 5 65 11" stroke="var(--ink)" strokeWidth="0.8" />
+        <g className="cat-ear cat-ear-right" style={{ transformOrigin: "72px 24px" }}>
+          <path className="cat-fur" d="M83 35C86 22 88 9 85 2C76 4 65 10 60 18Z" fill={FUR} />
+          <path d="M81.5 8C82.5 14 80 21 76.5 26L65 18C70 13 76 9 81.5 8Z" fill={EAR} />
+          <path d="M85 27C88 15 89 6 87 0C79 1 70 6 64 12" stroke="var(--ink)" strokeWidth="0.8" />
         </g>
-        <path className="cat-fur" d="M39 40C37 32 39 26 41 23C45 17 53 15 60 15C67 15 75 17 79 23C81 26 83 32 81 40C80 52 70 60 60 60C50 60 40 52 39 40Z" fill={FUR} />
+        {/* Full cheeks */}
+        <path className="cat-fur" d="M32 43C30 34 33 27 37 23C42 17 50 15 58 15C66 15 74 17 79 23C83 27 86 34 84 43C82 56 71 62 58 62C45 62 34 56 32 43Z" fill={FUR} />
       </g>
       {/* A second, looser pen line */}
-      <path d="M38 41C36 32 38 27 40 23M80 24C82 28 84 33 82 42M31 98C28 118 32 131 34 140M92 97C99 112 100 134 90 143" stroke="var(--ink)" strokeWidth="0.8" />
-      {mood === 3 && (
-        <path className="cat-fur" d="M46 60L37 62L43 69L33 72L39 79L29 83L35.5 89L27 95L33 100ZM74 60L83 62L77 69L87 72L81 79L92 83L85 89L97 95L90 100Z" fill={FUR} />
-      )}
-      <Eyes left={50} right={70} y={38} happy={happy} />
-      {!happy && <Lids left={50} right={70} y={38} mood={mood} />}
-      <path d="M58 47.5H62L60 50Z" fill={NOSE} />
-      <Mouth x={60} y={50} mood={mood} />
-      <path d="M45 49L26 46M45 51.5L27 54M75 49L94 46M75 51.5L93 54" stroke="var(--ink)" strokeWidth="0.8" />
+      <path d="M31 44C29 34 31 28 35 23M81 23C85 28 88 35 85 45M18 92C11 112 10 132 18 141M98 92C104 107 106 122 102 133" stroke="var(--ink)" strokeWidth="0.8" />
+      <Eyes left={47} right={69} y={39} happy={happy} />
+      {!happy && <Lids left={47} right={69} y={39} mood={mood} />}
+      <path d="M55.5 49H60.500L58 52Z" fill={NOSE} />
+      <Mouth x={58} y={52} mood={mood} />
+      <path d="M40 50.500L20 47M40 53L21 56M76 50.500L96 47M76 53L95 56" stroke="var(--ink)" strokeWidth="0.8" />
     </svg>
   );
 }
@@ -136,7 +140,7 @@ function Leg({ x, y, far, step }: { x: number; y: number; far?: boolean; step: 1
     <g transform={`translate(${x} ${y})`}>
       <path
         className={`cat-fur cat-leg cat-leg-${step}`}
-        d="M-8 -8C-8 10 -3.5 20 -3.5 42L-7.5 45.5C-9 48 -7 49 -5 49H1.5C3.5 49 3.5 47 3.2 45C3.5 26 8 12 8 -8Z"
+        d="M-12 -8C-12 9 -5.5 19 -5.5 40L-9.5 43.5C-12 47 -9.5 49 -7 49H2.5C5.5 49 5.8 47 5.3 44C5.5 27 12 12 12 -8Z"
         fill={far ? FAR_FUR : FUR}
       />
     </g>
@@ -151,34 +155,37 @@ function WalkingCat({ happy, mood }: { happy: boolean; mood: Mood }) {
         <Leg x={68} y={70} step={2} far />
         <Leg x={126} y={70} step={1} far />
         <g className="cat-tail">
-          <path d="M140 54C156 50 163 34 157 18C154 8 161 2 167 7" stroke="var(--chalk, transparent)" strokeWidth="9" />
-          <path d="M140 54C156 50 163 34 157 18C154 8 161 2 167 7" stroke={FUR} strokeWidth="7" />
+          <path d="M145 56C161 52 168 35 162 19C159 9 166 3 172 8" stroke="var(--chalk, transparent)" strokeWidth="11.5" />
+          <path d="M145 56C161 52 168 35 162 19C159 9 166 3 172 8" stroke={FUR} strokeWidth="9.5" />
         </g>
         <Leg x={56} y={70} step={1} />
-        <Leg x={138} y={70} step={2} />
-        <path className="cat-fur" d="M34 40C46 36 56 42 70 47C92 53 112 43 130 46C146 48 152 62 146 74C138 80 126 73 114 69C100 72 88 74 74 77C58 82 48 76 40 60Z" fill={FUR} />
-        <path d="M78 55l-4 7M86 57l-4 7M94 56l-4 7M126 55l4 7M118 55l3 7M56 58C52 64 52 70 55 76" stroke="#f0eee6" strokeWidth="0.9" opacity="0.5" />
-        <path d="M38 52L42 60L43.5 58L47 66L48.5 62L52 67C53 60 52 54 48 48Z" fill={WHITE} />
-        <path d="M80 77L83 70L87 72L90 65.5L94 68.5L98 63.5L102 66L106 62L113 69.5C102 72.5 90 75.5 80 77Z" fill={WHITE} />
-        <path className="cat-fur" d="M35 48L40 60C42 65 44 69 47 73M72 78.5C86 77.5 101 73.5 115 69.5" stroke={FUR} strokeWidth="1.8" />
-        <g className="cat-ear cat-ear-left" style={{ transformOrigin: "20px 23px" }}>
-          <path className="cat-fur" d="M11 32C8 20 6 8 9 0C17 2 25 8 30 16Z" fill={FUR} />
-          <path d="M12 6C11 12 13 19 16 24L25 16C21 11 17 7 12 6Z" fill={EAR} />
-        </g>
-        <g className="cat-ear cat-ear-right" style={{ transformOrigin: "42px 23px" }}>
-          <path className="cat-fur" d="M50 32C53 20 55 8 52 0C44 2 37 8 32 16Z" fill={FUR} />
-          <path d="M49 6C50 12 48 19 45 24L37 16C40 11 44 7 49 6Z" fill={EAR} />
-        </g>
-        <path className="cat-fur" d="M12 38C10 30 12 25 14 22C18 16 25 14 31 14C37 14 44 16 48 22C51 28 51 34 50 38C48 49 40 55 31 55C21 55 14 48 12 38Z" fill={FUR} />
+        <Leg x={140} y={70} step={2} />
+        {/* Raised fur, behind her body */}
         {mood === 3 && (
-          <path className="cat-fur" d="M62 46L68 38L71 47L77 40L80 49L86 41L89 49L95 41L98 49L104 40L108 47L114 38L118 46L124 38L129 47L129 52L64 52Z" fill={FUR} />
+          <path className="cat-fur" d="M60 42L67 32L71 42L77 34L81 44L87 35L90 44L96 34L100 43L106 33L110 42L116 31L120 41L126 32L131 43L131 56L62 56Z" fill={FUR} />
         )}
-        <path d="M50 38C48 49 40 55 31 55" stroke="#f0eee6" strokeWidth="0.8" opacity="0.4" />
-        <Eyes left={21} right={41} y={36} happy={happy} />
-        {!happy && <Lids left={21} right={41} y={36} mood={mood} />}
-        <path d="M29 45H33L31 47.5Z" fill={NOSE} />
-        {mood >= 2 && !happy && <Mouth x={31} y={47} mood={mood} />}
-        <path d="M17 46L2 44M17 48.5L3 51" stroke="var(--ink)" strokeWidth="0.8" />
+        {/* A deep chest and a soft belly */}
+        <path className="cat-fur" d="M34 40C46 34 57 38 71 41C92 45 112 38 131 42C150 45 158 61 153 76C148 89 131 88 116 86C101 90 85 90 71 88C53 90 42 79 37 62Z" fill={FUR} />
+        <path d="M58 58C53 65 53 74 58 81M135 57C126 63 124 73 129 81" stroke="#f0eee6" strokeWidth="0.9" opacity="0.4" />
+        <path d="M41 54L44 65L46.5 62L50 73L52.5 68L57 74C59 65 58 56 53 49Z" fill={WHITE} />
+        <path d="M78 88.500L81 80L86 83L90 75.500L94.5 79L99 73L103.5 77L108 71.500L116 86C104 89.5 90 90 78 88.500Z" fill={WHITE} />
+        <path d="M70 88C85 90 101 90 117 86" stroke={FUR} strokeWidth="1.8" />
+        <path d="M70 88.700C85 90.7 101 90.7 117 86.7" stroke="var(--chalk, transparent)" strokeWidth="1" />
+        <g className="cat-ear cat-ear-left" style={{ transformOrigin: "18px 23px" }}>
+          <path className="cat-fur" d="M8 34C5 21 3 8 6 1C15 3 25 9 30 17Z" fill={FUR} />
+          <path d="M9.5 7C8.5 13 11 20 14.5 25L25 17C21 12 15 8 9.5 7Z" fill={EAR} />
+        </g>
+        <g className="cat-ear cat-ear-right" style={{ transformOrigin: "44px 23px" }}>
+          <path className="cat-fur" d="M54 34C57 21 59 8 56 1C47 3 37 9 32 17Z" fill={FUR} />
+          <path d="M52.5 7C53.5 13 51 20 47.5 25L37 17C41 12 47 8 52.5 7Z" fill={EAR} />
+        </g>
+        <path className="cat-fur" d="M7 41C5 32 7 26 11 22C16 16 24 14 31 14C38 14 46 16 51 22C55 26 57 32 55 41C53 53 43 59 31 59C19 59 9 53 7 41Z" fill={FUR} />
+        <path d="M55 41C53 53 43 59 31 59" stroke="#f0eee6" strokeWidth="0.8" opacity="0.4" />
+        <Eyes left={20} right={42} y={37} happy={happy} />
+        {!happy && <Lids left={20} right={42} y={37} mood={mood} />}
+        <path d="M28.5 46.5H33.5L31 49.5Z" fill={NOSE} />
+        {mood >= 2 && !happy && <Mouth x={31} y={49.5} mood={mood} />}
+        <path d="M14 48L-3 46M14 50.5L-2 53" stroke="var(--ink)" strokeWidth="0.8" />
       </g>
     </svg>
   );
